@@ -46,6 +46,7 @@
         color: #000;
         background-color: #fff;
       }
+
       .continue_down {
         position: absolute;
         right: 0;
@@ -74,6 +75,15 @@
           }
         }
       }
+      /* === 动态宽度菜单（方案B） === */
+      .continue_down.grow {
+        width: max-content;      /* 按内容自动伸展 */
+        min-width: 200px;        /* 防止太窄 */
+      }
+      .continue_down.grow > div {
+        white-space: nowrap;     /* 不换行 */
+      }
+
     }
     .bottom {
       display: flex;
@@ -85,6 +95,7 @@
         display: flex;
         align-items: center;
         position: relative;
+        overflow: hidden;        /* 关键：防命中层外溢 */
         flex: 1;
         max-width: calc((100vw - 450px) / 2 - 50px);
         min-height: 40vh;
@@ -104,6 +115,8 @@
         }
         .download {
           position: absolute;
+          z-index: 50;             /* 高于 PicSlider 内部 .psd-hit/.slider-button(通常 5/6) */
+          pointer-events: auto;    /* 明确可点击 */
           top: 0;
           right: 0;
           width: 46px;

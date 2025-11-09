@@ -9,13 +9,21 @@
 export default {
   dev: {
     '/api': {
-      // target: 'https://www.openevai.com',
-      target: 'http://60.204.221.238:81',
+      //target: 'https://www.znzme.com',
+      // target: 'https://www.ai-designs.jp',
+      target: 'https://www.ai-designpro.com',
+      // target: 'http://60.204.221.238:81',
       changeOrigin: true,
+      secure:false,
       pathRewrite: { '^/api': '' },
     },
     '/prompt': {
-      target: 'https://u296544-a25b-b5150a6d.bjb1.seetacloud.com:8443',
+      //target: 'https://u296544-a25b-b5150a6d.bjb1.seetacloud.com:8443',
+      //dev
+      target: 'https://u449109-bfa5-d47313d0.westb.seetacloud.com:8443/',
+      // honnban
+      // target: 'https://u449109-9ea0-7e770d71.westc.gpuhub.com:8443/',
+      
       changeOrigin: true,
       pathRewrite: { '^/prompt': '/prompt' },
     },

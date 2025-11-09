@@ -6,6 +6,7 @@ import { useWindowSize } from 'react-use';
 import { saveAs } from 'file-saver';
 import COS from '@/components/Cos';
 import { message } from 'antd';
+import { t } from '@/utils/lang';
 import inpaint, { runPlugin } from '../../adapters/inpainting';
 import { isMidClick, isRightClick, loadImage, srcToFile, useImage } from '../../utils';
 import {
@@ -726,7 +727,7 @@ export default function Editor() {
   useEffect(() => {
     emitter.on(EVENT_NODE_IMG_UPLOAD, (data: any) => {
       if (!file) {
-        message.info('请上传底图');
+        message.info(t('请上传底图'));
         return;
       }
       fabric_context.isDrawingMode = false;
@@ -836,7 +837,7 @@ export default function Editor() {
       try {
         // Check if file is larger than 3mb
         if (file.size > 10 * 1024 * 1024) {
-          throw new Error('文件过大');
+          throw new Error(t('文件过大'));
         }
         const image = new Image();
         image.onload = async (e) => {
@@ -846,7 +847,7 @@ export default function Editor() {
           tmp_canvas.width = image.width;
           tmp_canvas.height = image.height;
           if (image.width >= 2000 || image.height >= 2000) {
-            message.info('图片尺寸过大，宽高不得超过2000');
+            message.info(t('图片尺寸过大，宽高不得超过2000'));
             return;
           }
           let scaleX = 1;
@@ -886,7 +887,7 @@ export default function Editor() {
       try {
         message.loading({
           type: 'loading',
-          content: '素材添加中..',
+          content: t('素材添加中...'),
           duration: 0,
         });
         array.forEach((img: any, index: any) => {
@@ -933,11 +934,11 @@ export default function Editor() {
   useEffect(() => {
     emitter.on(EVENT_FILE_UPLOAD_COS, (data: any) => {
       if (!original.src) {
-        message.info('请上传图片');
+        message.info(t('请上传图片'));
         return;
       }
       if (!pic_mask.current) {
-        message.info('请涂抹需要修改的区域');
+        message.info(t('请涂抹需要修改的区域'));
         return;
       }
       var canvas = document.createElement('canvas');
@@ -957,7 +958,7 @@ export default function Editor() {
       var site_data = imageData2?.data;
 
       if (!site_data || !imageData) {
-        message.error('site_data || imageData 出错了~');
+        message.error(`site_data || imageData ${t('出错了')}~`);
         return;
       }
       for (var i = 0; i < site_data.length; i += 4) {
@@ -983,8 +984,8 @@ export default function Editor() {
         const key = `${new Date().getTime()}_${file.size}.png`;
         COS.uploadFile(
           {
-            Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-            Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+            Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+            Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
             Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
             Body: file /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
             // 支持自定义headers 非必须
@@ -992,7 +993,7 @@ export default function Editor() {
           async (err, data) => {
             console.log(err || data.Location);
             if (!data.Location) {
-              message.error('图片上传失败');
+              message.error(t('图片上传失败'));
               return;
             }
 
@@ -1001,8 +1002,8 @@ export default function Editor() {
 
             COS.uploadFile(
               {
-                Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-                Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+                Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+                Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
                 Key: key1 /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
                 Body: targetFile /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
                 // 支持自定义headers 非必须
@@ -1010,7 +1011,7 @@ export default function Editor() {
               async (err1, data1) => {
                 console.log(err1 || data1.Location);
                 if (!data1.Location) {
-                  message.error('图片上传失败');
+                  message.error(t('图片上传失败'));
                   return;
                 }
 

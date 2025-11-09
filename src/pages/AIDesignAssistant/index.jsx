@@ -9,6 +9,7 @@ import LoginStatusInfo from './jsx/loginStatusInfo';
 import WXLoginComponent from '@/components/WXLoginComponent';
 import RechargeModal from '@/components/RechargeModal';
 import Header from '@/components/LiveHeader';
+import { t } from '@/utils/lang'
 import './index.scss';
 
 function AIDesignAssistant() {
@@ -66,7 +67,7 @@ function AIDesignAssistant() {
         {!currentChat ? (
           <div className="chat-area">
             <div className="tips">
-              专门针对建筑、室内设计师工作日常打造的AI大模型，底层是OpenAl的Chatgpt
+              {t('专门针对建筑、室内设计师工作日常打造的AI大模型，底层是OpenAl的Chatgpt')}
             </div>
             <MenuList onClick={startChat} />
           </div>

@@ -30,6 +30,7 @@ import { shareScreen as getWorkFlow } from '@/config/shareScreen';
 import { startTask, getTaskByTaskId } from '@/services/ant-design-pro/api';
 import Joyride from 'react-joyride';
 import { api } from '@/utils/api';
+import { t } from '@/utils/lang';
 import './index.scss';
 
 async function getQueue() {
@@ -55,75 +56,83 @@ async function interrupt() {
 }
 
 const ckpt_list = [
-  { title: '真实写实风', ckpt: '001.safetensors' },
-  { title: '通用风格', ckpt: '002.safetensors' },
-  { title: '色彩华丽风（偏室内）', ckpt: '007.safetensors' },
-  { title: '城市硬冷风（偏室外）', ckpt: '003.safetensors' },
+  { title: t('真实写实风'), ckpt: '001.safetensors' },
+  { title: t('通用风格'), ckpt: '002.safetensors' },
+  { title: t('色彩华丽风（偏室内）'), ckpt: '007.safetensors' },
+  { title: t('城市硬冷风（偏室外）'), ckpt: '003.safetensors' },
 ];
 
 const classify = [
-  { title: '自己填写提示词', prompt: '' },
+  { title: t('自己填写提示词'), prompt: '' },
   {
-    title: '住宅',
-    prompt: '人视图，白天，住宅，别墅，花园，水池，草地，树木，照明，屋顶花园',
+    title: t('住宅'),
+    prompt: t('人视图，白天，住宅，别墅，花园，水池，草地，树木，照明，屋顶花园'),
   },
   {
-    title: '商业',
-    prompt: '白天，商业楼，商业中心，道路，商业改造，城市景观，广场，树木，屋顶花园',
+    title: t('商业'),
+    prompt: t('白天，商业楼，商业中心，道路，商业改造，城市景观，广场，树木，屋顶花园'),
   },
   {
-    title: '写字楼',
-    prompt: '鸟瞰图，白天，写字楼，建筑，道路，城市，广场，草地，树木，照明，屋顶花园',
+    title: t('写字楼'),
+    prompt: t('鸟瞰图，白天，写字楼，建筑，道路，城市，广场，草地，树木，照明，屋顶花园'),
   },
   {
-    title: '公建',
-    prompt: '白天，办公楼，公建风格，道路，城市景观，广场，树木，屋顶花园',
+    title: t('公建'),
+    prompt: t('白天，办公楼，公建风格，道路，城市景观，广场，树木，屋顶花园'),
   },
-  { title: '教育建筑', prompt: '白天，学校，图书馆，校园，校园景观，草地，树木，红砖建筑' },
+  { title: t('教育建筑'), prompt: t('白天，学校，图书馆，校园，校园景观，草地，树木，红砖建筑') },
   {
-    title: '厂房',
-    prompt: '白天，厂房，现代工厂，栅格立面，干净的玻璃，在城市中，树木，未来设计感',
-  },
-  {
-    title: '酒店',
-    prompt: '白天，酒店，民宿，豪华，奢侈，干净的玻璃，在城市中，未来设计感',
+    title: t('厂房'),
+    prompt: t('白天，厂房，现代工厂，栅格立面，干净的玻璃，在城市中，树木，未来设计感'),
   },
   {
-    title: '客厅',
-    prompt:
+    title: t('酒店'),
+    prompt: t('白天，酒店，民宿，豪华，奢侈，干净的玻璃，在城市中，未来设计感'),
+  },
+  {
+    title: t('客厅'),
+    prompt: t(
       '橙色主题，客厅，现代极简北欧风格，柔和的光线，纯粹的画面，(明亮的色彩:1.2)，对称的构图',
+    ),
   },
   {
-    title: '卧室',
-    prompt:
+    title: t('卧室'),
+    prompt: t(
       '绿色主题，卧室，现代极简北欧风格，柔和的光线，纯粹的画面，(明亮的色彩:1.2)，对称的构图',
+    ),
   },
-  { title: '书房', prompt: '书房，室内，阳光，白天，中式风格，创意设计，景深，明暗对比' },
-  { title: '厨房', prompt: '厨房，室内，阳光，白天，金属风格，现代风格，创意设计，景深，明暗对比' },
+  { title: t('书房'), prompt: t('书房，室内，阳光，白天，中式风格，创意设计，景深，明暗对比') },
   {
-    title: '卫生间',
-    prompt: '卫生间，室内，阳光，白天，镜面，现代风格，瓷砖，创意设计，景深，明暗对比',
-  },
-  {
-    title: '餐厅',
-    prompt: '室内，餐厅，酒店公共区域，现代风格，创意设计，景深，明暗对比，橙色主题色',
+    title: t('厨房'),
+    prompt: t('厨房，室内，阳光，白天，金属风格，现代风格，创意设计，景深，明暗对比'),
   },
   {
-    title: '办公空间',
-    prompt:
+    title: t('卫生间'),
+    prompt: t('卫生间，室内，阳光，白天，镜面，现代风格，瓷砖，创意设计，景深，明暗对比'),
+  },
+  {
+    title: t('餐厅'),
+    prompt: t('室内，餐厅，酒店公共区域，现代风格，创意设计，景深，明暗对比，橙色主题色'),
+  },
+  {
+    title: t('办公空间'),
+    prompt: t(
       '室内，办公空间，公共区域，现代风格，创意设计，景深，明暗对比，白色主题色，冷色调，灯光',
+    ),
   },
   {
-    title: '展厅设计',
-    prompt: '室内，展厅，公共区域，现代风格，创意设计，景深，明暗对比，未来设计，未来感，彩色图像',
+    title: t('展厅设计'),
+    prompt: t(
+      '室内，展厅，公共区域，现代风格，创意设计，景深，明暗对比，未来设计，未来感，彩色图像',
+    ),
   },
   {
-    title: '接待区',
-    prompt: '室内，接待区，公共区域，现代风格，创意设计，景深，明暗对比，高档，奢华，红色主题色',
+    title: t('接待区'),
+    prompt: t('室内，接待区，公共区域，现代风格，创意设计，景深，明暗对比，高档，奢华，红色主题色'),
   },
   {
-    title: '大厅',
-    prompt: '室内，大厅，公共区域，现代风格，创意设计，景深，明暗对比，高档，奢华，黑白主题色',
+    title: t('大厅'),
+    prompt: t('室内，大厅，公共区域，现代风格，创意设计，景深，明暗对比，高档，奢华，黑白主题色'),
   },
 ];
 
@@ -141,8 +150,8 @@ const Draw = () => {
   const update = useUpdate();
   const webcamVideo = useRef(null);
   const previewArea = useRef(null);
-  const [shareBtnTxt, setShareBtnTxt] = useState('链接软件');
-  const [liveBtnTxt, setLiveBtnTxt] = useState('开启实时渲染');
+  const [shareBtnTxt, setShareBtnTxt] = useState(t('链接软件'));
+  const [liveBtnTxt, setLiveBtnTxt] = useState(t('开启实时渲染'));
   const [autoSave, setAutoSave] = useState(false);
   const [current_imgs, set_current_imgs] = useState<any>('');
 
@@ -170,10 +179,11 @@ const Draw = () => {
     get_live_tickets();
     if (!navigator.mediaDevices) {
       Modal.confirm({
-        content: '该浏览器不支持实时渲染，请更换最新的Chrome浏览器',
-        okText: '下载Chrome浏览器',
+        content: t('该浏览器不支持实时渲染，请更换最新的Chrome浏览器'),
+        okText: t('下载Chrome浏览器'),
+        cancelText: t('取消'),
         onOk() {
-          console.log('OK');
+          // console.log('OK');
           window.open(
             'https://dl.google.com/tag/s/appguid%3D%7B8A69D345-D564-463C-AFF1-A69D9E530F96%7D%26iid%3D%7B45D6788C-14B0-4130-F019-0BBAB6C4DF27%7D%26lang%3Dzh-CN%26browser%3D4%26usagestats%3D1%26appname%3DGoogle%2520Chrome%26needsadmin%3Dprefers%26ap%3Dx64-statsdef_1%26installdataindex%3Dempty/update2/installers/ChromeSetup.exe',
           );
@@ -245,7 +255,7 @@ const Draw = () => {
           height = d.height;
           imgWidth = d.imgWidth;
           imgHeight = d.imgHeight;
-          console.log('#screen_share::使用上一次选区');
+          // console.log('#screen_share::使用上一次选区');
         }
         updateSetAreaData(x, y, width, height, imgWidth, imgHeight);
 
@@ -271,12 +281,12 @@ const Draw = () => {
         if (window._mixlab_stopVideo) {
           window._mixlab_stopVideo();
           window._mixlab_stopVideo = null;
-          setShareBtnTxt('链接软件');
+          setShareBtnTxt(t('链接软件'));
         }
         if (window._mixlab_stopLive) {
           window._mixlab_stopLive();
           window._mixlab_stopLive = null;
-          setLiveBtnTxt('开启实时渲染');
+          setLiveBtnTxt(t('开启实时渲染'));
         }
         return;
       }
@@ -290,7 +300,7 @@ const Draw = () => {
     } catch (error) {
       // alert('Error accessing screen stream: ' + error);
       setTimeout(() => {
-        setShareBtnTxt('链接软件');
+        setShareBtnTxt(t('链接软件'));
       }, 100);
     }
     return () => {
@@ -315,7 +325,7 @@ const Draw = () => {
     // console.log('x, y, width, height', x, y, width, height);
 
     if (!width || !height) {
-      message.info('请选择渲染区域');
+      message.info(t('请选择渲染区域'));
       return;
     }
 
@@ -446,7 +456,7 @@ const Draw = () => {
   const startLive = async (btn) => {
     if (btn) window._mixlab_screen_live = !window._mixlab_screen_live;
 
-    if (btn) setLiveBtnTxt('关闭实时渲染');
+    if (btn) setLiveBtnTxt(t('关闭实时渲染'));
     // console.log('#ML', 'live run', window._mixlab_screen_time)
     // if (window._mixlab_screen_time) {
     //   // console.log('#ML', 'live')
@@ -550,7 +560,7 @@ const Draw = () => {
   };
   const { run: startSingle } = useDebounceFn(
     async () => {
-      console.log('window._autoSave', window._autoSave);
+      // console.log('window._autoSave', window._autoSave);
       await createBlobFromVideoSync();
       window._mixlab_screen_live = true;
 
@@ -562,7 +572,7 @@ const Draw = () => {
       // const { Pending, Running } = await getQueue();
       const Pending = 0;
       const Running = 0;
-      console.log('#ML', Pending, window._mixlab_screen_blob, Running);
+      // console.log('#ML', Pending, window._mixlab_screen_blob, Running);
       if (Pending <= 1 && window._mixlab_screen_blob && Running === 0) {
         // window._mixlab_screen_time = true
 
@@ -574,18 +584,24 @@ const Draw = () => {
         });
 
         const key = `${new Date().getTime()}_${currentImage.size}_.jpg`;
+        message.loading({
+          type: 'loading',
+          content: t('图片上传中...'),
+          duration: 0,
+        });
         COS.uploadFile(
           {
-            Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-            Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+            Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+            Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
             Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
             Body: currentImage /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
             // 支持自定义headers 非必须
           },
           async (err, data) => {
             console.log(err || data.Location);
+            message.destroy();
             if (!data.Location) {
-              message.error('图片上传失败');
+              message.error(t('图片上传失败'));
               return;
             }
             set_has_start(true);
@@ -612,7 +628,13 @@ const Draw = () => {
                 classifyId1: allClassify[18]?.id,
                 classifyWord1: allClassify[18]?.name,
               };
+              message.loading({
+                type: 'loading',
+                content: t('开始设置，请稍等...'),
+                duration: 0,
+              });
               const res = await startTask(params);
+              message.destroy();
               if (res.error.errorCode == 0 && res.data?.taskId != null) {
                 set_task_id(res.data.taskId);
                 get_live_tickets();
@@ -624,7 +646,15 @@ const Draw = () => {
                   return;
                 }
                 if (res.data?.taskId == null) {
-                  message.error('任务发起失败，taskId为null');
+                  if (res.error.errorMsg == '未登录') {
+                    message.error(t('账号已在其他地方登录'));
+                    const res = await logout();
+                    setTimeout(() => {
+                      window.location.reload();
+                    }, 2000);
+                  } else {
+                    message.error(t('任务发起失败，taskId为null'));
+                  }
                 } else {
                   message.error(res.error.errorMsg);
                 }
@@ -649,7 +679,13 @@ const Draw = () => {
                 classifyId1: allClassify[18]?.id,
                 classifyWord1: allClassify[18]?.name,
               };
+              message.loading({
+                type: 'loading',
+                content: t('开始设置，请稍等...'),
+                duration: 0,
+              });
               const res = await startTask(params);
+              message.destroy();
               if (res.error.errorCode == 0 && res.data?.taskId != null) {
                 set_task_id(res.data.taskId);
                 get_live_tickets();
@@ -661,7 +697,15 @@ const Draw = () => {
                   return;
                 }
                 if (res.data?.taskId == null) {
-                  message.error('任务发起失败，taskId为null');
+                  if (res.error.errorMsg == '未登录') {
+                    message.error(t('账号已在其他地方登录'));
+                    const res = await logout();
+                    setTimeout(() => {
+                      window.location.reload();
+                    }, 2000);
+                  } else {
+                    message.error(t('任务发起失败，taskId为null'));
+                  }
                 } else {
                   message.error(res.error.errorMsg);
                 }
@@ -772,13 +816,13 @@ const Draw = () => {
     height: 100vh;
     z-index:999999;
     width: 100%;'>
-      <img id='ml_video' style='position: absolute; 
-      height: ${displayHeight}px;user-select: none; 
+      <img id='ml_video' style='position: absolute;
+      height: ${displayHeight}px;user-select: none;
       -webkit-user-drag: none;
       outline: 2px solid #eaeaea;
       box-shadow: 8px 9px 17px #575757;' />
-      <div id='ml_selection' style='position: absolute; 
-      border: 2px dashed red; 
+      <div id='ml_selection' style='position: absolute;
+      border: 2px dashed red;
       pointer-events: none;'></div>
     </div>`;
     // document.body.querySelector('#ml_overlay')
@@ -904,43 +948,43 @@ const Draw = () => {
   const toggleShare = async (isCamera = false) => {
     if (webcamVideo.current?.paused) {
       window._mixlab_stopVideo = await shareScreen(isCamera);
-      console.log('视频已暂停');
+      // console.log('视频已暂停');
 
-      setShareBtnTxt('取消链接');
+      setShareBtnTxt(t('取消链接'));
 
       if (window._mixlab_stopLive) {
         window._mixlab_stopLive();
         window._mixlab_stopLive = null;
         // widget.liveBtn.innerText = 'Live Run';
-        setLiveBtnTxt('开启实时渲染');
+        setLiveBtnTxt(t('开启实时渲染'));
       }
 
       setTimeout(() => updateSetAreaDisplay(), 2000);
     } else {
-      console.log('视频正在播放');
+      // console.log('视频正在播放');
       if (window._mixlab_stopVideo) {
         window._mixlab_stopVideo();
         window._mixlab_stopVideo = null;
-        setShareBtnTxt('链接软件');
+        setShareBtnTxt(t('链接软件'));
         // widget.shareOfWebCamBtn.innerText = 'Camera';
       }
       if (window._mixlab_stopLive) {
         window._mixlab_stopLive();
         window._mixlab_stopLive = null;
-        setLiveBtnTxt('开启实时渲染');
+        setLiveBtnTxt(t('开启实时渲染'));
       }
     }
   };
 
   const liveRun = async () => {
     if (!window._mixlab_share_screen) {
-      message.error('请先选择窗口和渲染区域');
+      message.error(t('请先选择窗口和渲染区域'));
       return;
     }
     if (window._mixlab_stopLive) {
       window._mixlab_stopLive();
       window._mixlab_stopLive = null;
-      setLiveBtnTxt('开启实时渲染');
+      setLiveBtnTxt(t('开启实时渲染'));
     } else {
       window._mixlab_stopLive = await startLive('liveBtn');
       console.log('window._mixlab_stopLive', window._mixlab_stopLive);
@@ -1041,11 +1085,11 @@ const Draw = () => {
         <div>
           <div className="titleContainer">
             <img src="/imgs/icon_bq.png" />
-            <div className="joyTitle">3步开启实时渲染</div>
+            <div className="joyTitle">{t('3步开启实时渲染')}</div>
           </div>
           <div style={{ color: '#000', textAlign: 'left', marginLeft: 16 }}>
-            <span style={{ color: '#333', fontWeight: 'bold' }}>第一步：</span>
-            点击链接软件，选择需要渲染的界面
+            <span style={{ color: '#333', fontWeight: 'bold' }}>{t('第一步：')}</span>
+            {t('点击链接软件，选择需要渲染的界面')}
           </div>
         </div>
       ),
@@ -1056,11 +1100,11 @@ const Draw = () => {
         <div>
           <div className="titleContainer">
             <img src="/imgs/icon_bq.png" />
-            <div className="joyTitle">3步开启实时渲染</div>
+            <div className="joyTitle">{t('3步开启实时渲染')}</div>
           </div>
           <div style={{ color: '#000', textAlign: 'left', marginLeft: 16 }}>
-            <span style={{ color: '#333', fontWeight: 'bold' }}>第二步：</span>
-            选择界面中，需要渲染区域
+            <span style={{ color: '#333', fontWeight: 'bold' }}>{t('第二步：')}</span>
+            {t('选择界面中，需要渲染区域')}
           </div>
         </div>
       ),
@@ -1071,10 +1115,11 @@ const Draw = () => {
         <div>
           <div className="titleContainer">
             <img src="/imgs/icon_bq.png" />
-            <div className="joyTitle">3步开启实时渲染</div>
+            <div className="joyTitle">{t('3步开启实时渲染')}</div>
           </div>
           <div style={{ color: '#000', textAlign: 'left', marginLeft: 16 }}>
-            <span style={{ color: '#333', fontWeight: 'bold' }}>第三步：</span>点击渲染，完成渲染
+            <span style={{ color: '#333', fontWeight: 'bold' }}>{t('第三步：')}</span>
+            {t('点击渲染，完成渲染')}
           </div>
         </div>
       ),
@@ -1082,7 +1127,7 @@ const Draw = () => {
   ];
 
   const joyCallback = (e) => {
-    console.log('asdasdasdas', e);
+    // console.log('asdasdasdas', e);
     setJoyIndex(e.index);
   };
 
@@ -1096,7 +1141,13 @@ const Draw = () => {
         disableScrolling={true}
         // showProgress={true}
         showSkipButton={true}
-        locale={{ back: '上一步', close: '关闭', next: '下一步', skip: '跳过', last: '完成引导' }}
+        locale={{
+          back: t('上一步'),
+          close: t('关闭'),
+          next: t('下一步'),
+          skip: t('跳过'),
+          last: t('完成引导'),
+        }}
         styles={{
           options: {
             arrowColor: '#e3ffeb',
@@ -1106,7 +1157,7 @@ const Draw = () => {
         callback={joyCallback}
       />
       <div className="shareHeader">
-        <img src="/imgs/image_bt1.png" />
+        {/* <img src="/imgs/image_bt1.png" /> */}
         <Header />
       </div>
       <div className="shareScreenInner">
@@ -1159,8 +1210,8 @@ const Draw = () => {
               <div
                 className={`btn2 joy2 ${showVideos ? '' : 'notShow1'}`}
                 onClick={() => {
-                  if (shareBtnTxt == '链接软件') {
-                    message.info('请先链接软件');
+                  if (shareBtnTxt == t('链接软件')) {
+                    message.info(t('请先链接软件'));
                     return;
                   }
                   openFloatingWin();
@@ -1168,26 +1219,26 @@ const Draw = () => {
               >
                 <div style={joyIndex == 1 || joyIndex == 2 ? { width: 110 } : {}}>
                   <img src="/imgs/icon_xzqy.png" />
-                  <span>选取区域</span>
+                  <span>{t('选取区域')}</span>
                 </div>
               </div>
             </div>
-            {do_start ? null : <img className="title" src="/imgs/image_by.png" />}
+            {/* {do_start ? null : <img className="title" src="/imgs/image_by.png" />} */}
             {do_start ? null : (
               <div className="lianjie" onClick={() => toggleShare(false)}>
                 {shareBtnTxt}
               </div>
             )}
-            {do_start ? null : (
+            {/* {do_start ? null : (
               <div
                 className="jiaoxue"
                 onClick={() => {
                   window.open('https://www.bilibili.com/video/BV1NH4y1u7NW/');
                 }}
               >
-                教学视频
+                {t('教学视频')}
               </div>
-            )}
+            )} */}
             {do_start ? null : (
               <div className="tipsContainer">
                 <div className="tipsItem">
@@ -1197,10 +1248,8 @@ const Draw = () => {
                     style={{ width: 62, height: 49 }}
                   />
                   <div className="tipsItemRight">
-                    <div style={{ position: 'relative', fontSize: 30 }}>
-                      1W <span style={{ position: 'absolute', top: -12 }}>+</span>
-                    </div>
-                    <div>累计使用人数</div>
+                    <div style={{ position: 'relative', fontSize: 30 }}>{t('1W+')}</div>
+                    <div>{t('累计使用人数')}</div>
                   </div>
                 </div>
                 <div className="divider" />
@@ -1211,10 +1260,8 @@ const Draw = () => {
                     style={{ width: 46, height: 50 }}
                   />
                   <div className="tipsItemRight">
-                    <div style={{ position: 'relative', fontSize: 30 }}>
-                      500 <span style={{ position: 'absolute', top: -12 }}>+</span>
-                    </div>
-                    <div>服务企业</div>
+                    <div style={{ position: 'relative', fontSize: 30 }}>{t('500+')}</div>
+                    <div>{t('服务企业')}</div>
                   </div>
                 </div>
                 <div className="divider" />
@@ -1225,10 +1272,8 @@ const Draw = () => {
                     style={{ width: 62, height: 49 }}
                   />
                   <div className="tipsItemRight">
-                    <div style={{ position: 'relative', fontSize: 30 }}>
-                      500W <span style={{ position: 'absolute', top: -12 }}>+</span>
-                    </div>
-                    <div>渲染画面</div>
+                    <div style={{ position: 'relative', fontSize: 30 }}>{t('500W+')}</div>
+                    <div>{t('渲染画面')}</div>
                   </div>
                 </div>
               </div>
@@ -1243,14 +1288,14 @@ const Draw = () => {
           <div className="promptContainer">
             <div className="promptLeft">
               <img src="/imgs/icon_tsc.png" />
-              <span>提示词</span>
+              <span>{t('提示词')}</span>
             </div>
             <Input
               value={text}
               onChange={(e) => {
                 setText(e.target.value);
               }}
-              placeholder="沙发、别墅，游泳池，…"
+              placeholder={t('沙发、别墅，游泳池，…')}
               className="input"
             />
           </div>
@@ -1258,7 +1303,7 @@ const Draw = () => {
         <div className="right">
           <div className="title">
             <img src="/imgs/icon_drsy.png" />
-            <span>{`当日剩余渲染次数：${live_tickets}次`}</span>
+            <span>{`${t('当日剩余渲染次数：')}${live_tickets}${t('次')}`}</span>
           </div>
           <div className="buttonContainer">
             <div
@@ -1268,76 +1313,79 @@ const Draw = () => {
                 set_show_start_tab(true);
               }}
               onClick={() => {
-                if (!userInfo.userId) {
+                if (!userInfo?.userId) {
                   setWxLoginVisible(true);
                   return;
                 }
                 if (live_tickets == 0) {
                   setShowRechargeModal(true);
-                  message.info('今天实时渲染次数已用尽');
+                  message.info(t('今天实时渲染次数已用尽'));
                   return;
                 }
                 if (has_start) {
-                  message.info('正在渲染中');
+                  message.info(t('正在渲染中'));
                   return;
                 }
                 if (!window._mixlab_share_screen) {
-                  message.error('请先选择窗口和渲染区域');
+                  message.error(t('请先选择窗口和渲染区域'));
                   return;
                 }
                 setProgress(0.1);
                 startSingle();
               }}
             >
-              单次渲染 <DownOutlined className="btn2_icon" />
+              {t('单次渲染')}
               {show_start_tab ? (
                 <div className="continue_down">
                   <div
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (!userInfo.userId) {
+                      if (!userInfo?.userId) {
                         setWxLoginVisible(true);
                         return;
                       }
                       if (live_tickets == 0) {
                         setShowRechargeModal(true);
-                        message.info('今天实时渲染次数已用尽');
+                        message.info(t('今天实时渲染次数已用尽'));
                         return;
                       }
                       if (has_start) {
-                        message.info('正在渲染中');
+                        message.info(t('正在渲染中'));
                         return;
                       }
                       if (!window._mixlab_share_screen) {
-                        message.error('请先选择窗口和渲染区域');
+                        message.error(t('请先选择窗口和渲染区域'));
                         return;
                       }
                       setProgress(0.1);
                       startSingle();
                     }}
                   >
-                    单次渲染
+                    {t('单次渲染')}
                   </div>
                   <div
                     onClick={(e) => {
                       e.stopPropagation();
                       Modal.success({
-                        title: <div style={{ fontWeight: 'bold' }}>联系我们</div>,
+                        title: <div style={{ fontWeight: 'bold' }}>{t('联系我们')}</div>,
+                        okText: t('知道了'),
                         content: (
                           <div>
-                            <div>连续实时渲染，一秒一张</div>
+                            <div>{t('连续实时渲染，一秒一张')}</div>
                             <div>
-                              该功能需要专门的服务器，收费在2500-3500/月，仅对企业用户开放。若有需要，可联系微信yyhyyh159
+                              {t(
+                                '该功能需要专门的服务器，收费在2500-3500/月，仅对企业用户开放。若有需要，可联系微信yyhyyh159',
+                              )}
                             </div>
                             <div>
-                              ps：你也可以在客户端永久免费使用该功能（若你电脑显寸不小于8G）
+                              {t('ps：你也可以在客户端永久免费使用该功能（若你电脑显寸不小于8G）')}
                             </div>
                           </div>
                         ),
                       });
                     }}
                   >
-                    连续渲染
+                    {t('连续渲染')}
                     <img src="/imgs/icon_qyyh.png" />
                   </div>
                 </div>
@@ -1349,15 +1397,15 @@ const Draw = () => {
                 downloadImg(resultImg, userInfo);
               }}
             >
-              保存
+              {t('保存')}
             </div>
           </div>
           <Divider dashed style={{ margin: '32px 0', borderColor: 'rgba(255,255,255,0.2)' }} />
           <div className="space">
             <div className="space-title">
-              <Tooltip title="渲染氛围：对应不同的风格大模型">
+              <Tooltip title={t('渲染氛围：对应不同的风格大模型')}>
                 <img src="/imgs/icon_xrfw.png" />
-                <span>渲染氛围：</span>
+                <span>{t('渲染氛围：')}</span>
               </Tooltip>
             </div>
             <div className="select">
@@ -1366,7 +1414,7 @@ const Draw = () => {
                 onChange={(e) => {
                   setCkpt(e);
                 }}
-                placeholder="请选择渲染氛围"
+                placeholder={t('请选择渲染氛围')}
               >
                 {ckpt_list.map((v) => {
                   return (
@@ -1380,9 +1428,9 @@ const Draw = () => {
           </div>
           <div className="space">
             <div className="space-title">
-              <Tooltip title="渲染空间：画面的描述词，可自定义">
+              <Tooltip title={t('渲染空间：画面的描述词，可自定义')}>
                 <img src="/imgs/icon_xrkj.png" />
-                <span>渲染空间：</span>
+                <span>{t('渲染空间：')}</span>
               </Tooltip>
             </div>
             <div className="select">
@@ -1392,7 +1440,7 @@ const Draw = () => {
                   setText(classify[e].prompt);
                   setActiveClassify(e);
                 }}
-                placeholder="请选择渲染空间"
+                placeholder={t('请选择渲染空间')}
               >
                 {classify.map((v, i) => {
                   return (
@@ -1406,9 +1454,9 @@ const Draw = () => {
           </div>
           <div className="space">
             <div className="space-title">
-              <Tooltip title="底图相似度：越高，则渲染出来的图和底图越相似，AI想象力越差">
+              <Tooltip title={t('底图相似度：越高，则渲染出来的图和底图越相似，AI想象力越差')}>
                 <img src="/imgs/icon_dtxsd.png" />
-                <span>底图相似度：</span>
+                <span>{t('底图相似度：')}</span>
               </Tooltip>
             </div>
             <div className="select">
@@ -1426,9 +1474,9 @@ const Draw = () => {
           </div>
           <div className="space">
             <div className="space-title">
-              <Tooltip title="风格一致性：开启后，渲染的图片将保持同种风格">
+              <Tooltip title={t('风格一致性：开启后，渲染的图片将保持同种风格')}>
                 <img src="/imgs/icon_fgsd.png" style={{ width: 14, marginRight: 14 }} />
-                <span>风格一致性：</span>
+                <span>{t('风格一致性：')}</span>
               </Tooltip>
             </div>
             <div className="select">
@@ -1437,11 +1485,11 @@ const Draw = () => {
                 onChange={(e) => {
                   setLockSeed(e);
                 }}
-                placeholder="请选择风格锁定"
+                placeholder={t('请选择风格锁定')}
               >
                 {[
-                  { title: '开', value: true },
-                  { title: '关', value: false },
+                  { title: t('开'), value: true },
+                  { title: t('关'), value: false },
                 ].map((v) => {
                   return (
                     <Select.Option key={v.title} value={v.value}>

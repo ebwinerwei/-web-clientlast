@@ -4,6 +4,7 @@ import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useModel, history } from '@umijs/max';
 import PicSlider from '@/components/PicSliderDone';
 import { downloadImg } from '@/utils';
+import { t } from '@/utils/lang'
 import './index.scss';
 
 const DoneContinue = () => {
@@ -25,14 +26,14 @@ const DoneContinue = () => {
             }}
           >
             <ArrowLeftOutlined style={{ marginRight: 12, cursor: 'pointer' }} />
-            <span>返回上一级</span>
+            <span>{t('返回上一级')}</span>
           </div>
           <div className="btn">
             <div className="save" onClick={() => downloadImg(result_single_img)}>
-              保存
+              {t('保存')}
             </div>
             <div className="continue" onClick={() => setShowTab(!showTab)}>
-              继续加工
+              {t('继续加工')}
             </div>
             {showTab ? (
               <div className="continue_down">
@@ -42,7 +43,7 @@ const DoneContinue = () => {
                       history.push('/upScaleImg');
                     }}
                   >
-                    清晰度提升
+                    {t('清晰度提升')}
                   </div>
                 ) : null}
                 {[0].includes(function_page) ? (
@@ -51,7 +52,7 @@ const DoneContinue = () => {
                       history.push('/architecturalPart');
                     }}
                   >
-                    建筑局部渲染
+                    {t('建筑局部渲染')}
                   </div>
                 ) : null}
                 {[0].includes(function_page) ? (
@@ -60,7 +61,7 @@ const DoneContinue = () => {
                       history.push('/materialChange');
                     }}
                   >
-                    建筑材质贴图替换
+                    {t('建筑材质贴图替换')}
                   </div>
                 ) : null}
                 {[1, 2].includes(function_page) ? (
@@ -69,7 +70,7 @@ const DoneContinue = () => {
                       history.push('/materialChange');
                     }}
                   >
-                    室内材质贴图替换
+                    {t('室内材质贴图替换')}
                   </div>
                 ) : null}
                 {[0, 1, 2, 4, 5].includes(function_page) ? (
@@ -78,7 +79,7 @@ const DoneContinue = () => {
                       history.push('/extendImg');
                     }}
                   >
-                    AI扩图
+                    {t('AI扩图')}
                   </div>
                 ) : null}
                 {[1].includes(function_page) ? (
@@ -87,7 +88,7 @@ const DoneContinue = () => {
                       history.push('/indoorTransfer');
                     }}
                   >
-                    风格迁移
+                    {t('风格迁移')}
                   </div>
                 ) : null}
                 {[4].includes(function_page) ? (
@@ -96,7 +97,7 @@ const DoneContinue = () => {
                       history.push('/clean');
                     }}
                   >
-                    物体移除
+                    {t('物体移除')}
                   </div>
                 ) : null}
               </div>

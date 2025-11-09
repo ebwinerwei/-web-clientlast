@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useRecoilState, useRecoilValue } from 'recoil';
+import { t } from '@/utils/lang'
 import {
   interactiveSegClicksState,
   isInteractiveSegRunningState,
@@ -41,7 +42,7 @@ const InteractiveSegConfirmActions = (props: Props) => {
             onCancelClick();
           }}
         >
-          取消
+          {t('取消')}
         </Button>
         <Button
           border
@@ -50,7 +51,7 @@ const InteractiveSegConfirmActions = (props: Props) => {
             onAcceptClick();
           }}
         >
-          确定
+          {t('确定')}
         </Button>
       </div>
     </div>

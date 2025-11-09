@@ -23,7 +23,7 @@ import html2canvas from 'html2canvas';
 import dayjs from 'dayjs';
 import './index.scss';
 import { ActionRightTickets, ActionRightTickets_Small } from '@/components/ActionRightTickets';
-
+import { t } from '@/utils/lang';
 const { TextArea } = Input;
 const { TabPane } = Tabs;
 const { Dragger } = Upload;
@@ -79,11 +79,13 @@ const Draw = () => {
     ignoreWordAndImage,
     set_ignoreWordAndImage,
   } = useModel('indoorExteriorModel');
+  const [number, setNumber] = useState(35);
+  const [num_interval, set_num_interval] = useState(undefined);
 
   useEffect(() => {
     get_tickets();
-    if (!userInfo.userId) {
-      message.info('请先登录');
+    if (!userInfo?.userId) {
+      message.info(t('请先登录'));
       location.href = '/list';
       return;
     }
@@ -109,7 +111,7 @@ const Draw = () => {
       const img_arr = res.data?.resultImg.split(';');
       set_start_img(`${upload_img}`);
       set_function_page(6);
-      message.success('渲染完成');
+      // message.success(t('渲染完成'));
       if (img_arr.length == 1) {
         set_result_single_img(img_arr[0]);
         history.push('/done2?id=' + task_id);
@@ -117,6 +119,8 @@ const Draw = () => {
         set_result_imgs(img_arr);
         history.push('/done2?id=' + task_id);
       }
+      setNumber((res.data.queueNum + 1) * 35);
+      set_num_interval(undefined);
       setInterval(undefined);
       set_has_start(false);
       return;
@@ -124,14 +128,22 @@ const Draw = () => {
     if (res.data.status == 2) {
       message.error('流程失败，请联系客服');
       setInterval(undefined);
+      setNumber((res.data.queueNum + 1) * 35);
+      set_num_interval(undefined);
       return;
     }
-    if (res.data && res.error.errorCode == 0) {
-      set_queue_num(res.data.number);
-      return;
-    }
-    console.log('res', res);
+    // if (res.data && res.error.errorCode == 0) {
+    //   set_queue_num(res.data.number);
+    //   return;
+    // }
+    // console.log('res', res);
   }, interval);
+
+  const clear2 = useInterval(async () => {
+    if (number > 0) {
+      setNumber(number - 1);
+    }
+  }, num_interval);
 
   const onChange = (newValue) => {
     set_cnStrength(newValue);
@@ -139,7 +151,7 @@ const Draw = () => {
 
   const promptContent = (
     <div className="popContainer">
-      提示词（点击自动写入输入框）
+      {t('提示词（点击自动写入输入框）')}
       <Tabs defaultActiveKey="1" tabPosition={'top'} style={{ height: 220 }}>
         {arch_prompt.map((v, i) => {
           const id = String(i);
@@ -177,12 +189,12 @@ const Draw = () => {
   );
 
   const customRequest = (option, type) => {
-    console.log(option);
+    // console.log(option);
     const key = `${new Date().getTime()}_${option.file.size}_.${option.file.name.split('.').pop()}`;
     COS.uploadFile(
       {
-        Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-        Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+        Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+        Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
         Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
         Body: option.file /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
         // 支持自定义headers 非必须
@@ -190,7 +202,7 @@ const Draw = () => {
       (err, data) => {
         console.log(err || data.Location);
         if (!data.Location) {
-          message.error('图片上传失败');
+          message.error(t('图片上传失败'));
           return;
         }
         if (type == 1) {
@@ -211,12 +223,12 @@ const Draw = () => {
 
   const { run: start_task } = useDebounceFn(
     async (num) => {
-      if (!userInfo.userId) {
-        message.info('请先登录');
+      if (!userInfo?.userId) {
+        message.info(t('请先登录'));
         return;
       }
       if (!tickets || tickets == 0) {
-        message.info('今日次数已用完');
+        message.info(t('今日次数已用完'));
         setShowRechargeModal(true);
         return;
       }
@@ -238,8 +250,8 @@ const Draw = () => {
 
             COS.uploadFile(
               {
-                Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-                Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+                Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+                Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
                 Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
                 Body: file /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
                 // 支持自定义headers 非必须
@@ -267,9 +279,17 @@ const Draw = () => {
                   const item = classify2List.find((v) => classifyId3 == v.id);
                   params.ipadapterImgage = item?.cover;
                 }
-                console.log('params', params);
+                // console.log('params', params);
+                message.loading({
+                  type: 'loading',
+                  content: t('开始设置，请稍等...'),
+                  duration: 0,
+                });
                 const res = await startTask(params);
+                message.destroy();
                 if (res.error.errorCode == 0 && res.data?.taskId != null) {
+                  setNumber((res.data.queueNum + 1) * 35);
+                  set_num_interval(1000);
                   set_queue_num(res.data.queueNum);
                   set_task_id(res.data.taskId);
                   get_tickets();
@@ -296,7 +316,7 @@ const Draw = () => {
     },
   );
 
-  console.log('tickets', allClassify);
+  // console.log('tickets', allClassify);
   return (
     <>
       <Header />
@@ -305,14 +325,18 @@ const Draw = () => {
           <div
             className="draw-back"
             onClick={() => {
-              location.href = '/list';
+              if (window.history.length == 1) {
+                location.href = '/list';
+              } else {
+                history.back();
+              }
             }}
           >
             <ArrowLeftOutlined style={{ marginRight: 12, cursor: 'pointer' }} />
-            <span>AI 室内单体背景填充</span>
+            <span>{t('AI 室内单体背景填充')}</span>
           </div>
           <div className="space">
-            <div className="space-title">空间：</div>
+            <div className="space-title">{t('空间：')}</div>
             <div className="select">
               <Select
                 value={classifyId2}
@@ -321,7 +345,7 @@ const Draw = () => {
                   const index = allClassify[6]?.children.findIndex((v) => v.id == e);
                   set_classifyId2_index(index);
                 }}
-                placeholder="请选择空间"
+                placeholder={t('请选择空间')}
               >
                 {allClassify[6]?.children.map((v) => {
                   return (
@@ -334,7 +358,7 @@ const Draw = () => {
             </div>
           </div>
           <div className="style">
-            <div className="title">出图风格：</div>
+            <div className="title">{t('出图风格：')}</div>
             <div className="style-content">
               <div className="style-item">
                 {!style_img ? (
@@ -346,13 +370,13 @@ const Draw = () => {
                     beforeUpload={(file) => {
                       const img_size = file.size / 1024 / 1024;
                       const isImg = file.type.includes('image');
-                      console.log('file', file);
+                      // console.log('file', file);
                       if (!isImg) {
-                        message.error(`请上传图片`);
+                        message.error(t(`请上传图片`));
                         return false;
                       }
                       if (img_size > 10) {
-                        message.info('图片大小不能超过10M哦');
+                        message.info(t('图片大小不能超过10M哦'));
                         return false;
                       }
                       return true;
@@ -361,7 +385,7 @@ const Draw = () => {
                   >
                     <div className="item-wrapper">
                       <div className="plus">+</div>
-                      <div className="plus-label">上传风格参考图</div>
+                      <div className="plus-label">{t('上传风格参考图')}</div>
                     </div>
                   </Upload>
                 ) : (
@@ -373,11 +397,20 @@ const Draw = () => {
                           <i className="iconfont icon-tick" />
                         </div>
                       ) : null}
-                      <div className="del" onClick={() => set_style_img('')}>
+                      <div
+                          className="del"
+                          onMouseDown={(e) => e.stopPropagation()}
+                          onTouchStart={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            set_style_img('');
+                          }}
+                         >
                         <img src={'/imgs/del.png'} className="del-icon" />
                       </div>
                     </div>
-                    <div className="label">我的参考图</div>
+                    <div className="label">{t('我的参考图')}</div>
                   </div>
                 )}
               </div>
@@ -448,27 +481,25 @@ const Draw = () => {
                     upload_show_img={upload_show_img}
                     upload_img={upload_img}
                   />
-                  <img
-                    src="/imgs/icon_sc.png"
-                    className="del_icon"
-                    onClick={() => {
-                      set_upload_img('');
-                      set_upload_show_img('');
-                    }}
-                  />
                   {has_start ? (
                     <div className="cover">
                       <img src={'/imgs/icon_zzxrz.png'} className="cover-icon" />
-                      <div className="title">正在渲染中</div>
-                      {Number(queue_num) <= 1 ? (
-                        <div className="queue">正在执行你的任务，预计10秒完成</div>
-                      ) : (
-                        <div className="queue">{`（前方${
-                          Number(queue_num) > 0 ? Number(queue_num) - 1 : 0
-                        }人排队，预计${10 * Number(queue_num)}秒完成）`}</div>
-                      )}
+                      <div className="title">{t('正在渲染中')}</div>
+                      {Number(number) === 0 ? (
+                          // ★ 超时：用与「タスクを実行中」相同的白字样式
+                          <div className="queue">{t('画像が急いで向かっています。少々お待ちください。')}</div>
+                        ) : Number(queue_num) <= 1 ? (
+                          <div className="queue">{`タスクを実行中、約${number}秒で完了予定`}</div>
+                        ) : (
+                          <div className="queue">{`（${t('前方')}${
+                            Number(queue_num) > 0 ? Number(queue_num) - 1 : 0
+                          }${t('人排队，预计')}${number}${t('秒完成')}）`}</div>
+                        )}
                       <div className="draw-tip">
-                        每次渲染结果都是随机的哦，若渲染不满意，可多试几次
+                        {t('每次渲染结果都是随机的哦')}
+                      </div>
+                      <div className="draw-tip">
+                        {t('若渲染不满意，可多试几次')}
                       </div>
                     </div>
                   ) : null}
@@ -483,13 +514,13 @@ const Draw = () => {
                     beforeUpload={(file) => {
                       const img_size = file.size / 1024 / 1024;
                       const isImg = file.type.includes('image');
-                      console.log('file', file);
+                      // console.log('file', file);
                       if (!isImg) {
-                        message.error(`请上传图片`);
+                        message.error(t(`请上传图片`));
                         return false;
                       }
                       if (img_size > 10) {
-                        message.info('图片大小不能超过10M哦');
+                        message.info(t('图片大小不能超过10M哦'));
                         return false;
                       }
                       return true;
@@ -498,53 +529,9 @@ const Draw = () => {
                   >
                     <div className="pic-container-inner">
                       <img src={'/imgs/icon_tpsc.png'} className="icon-draw" />
-                      <div className="label">拖动底图到此处或点击上传图片</div>
-                      <div className="label">或者尝试以下模版图片</div>
+                      <div className="label">{t('拖拽底图到这里，或者点击上传')}</div>
                     </div>
                   </Dragger>
-                  <div
-                    style={{
-                      display: 'flex',
-                      gap: 24,
-                    }}
-                  >
-                    <img
-                      style={{ width: 160, borderRadius: 4, cursor: 'pointer' }}
-                      onClick={(e) => {
-                        console.log(123123);
-                        set_upload_img(
-                          'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%BB%BA%E7%AD%91AI/%E5%BB%BA%E7%AD%91%E8%AF%A6%E6%83%85%E9%A1%B5/su%E6%88%AA%E5%9B%BE.jpeg',
-                        );
-                      }}
-                      src={
-                        'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%BB%BA%E7%AD%91AI/%E5%BB%BA%E7%AD%91%E8%AF%A6%E6%83%85%E9%A1%B5/su%E6%88%AA%E5%9B%BE.jpeg'
-                      }
-                    />
-                    <img
-                      style={{ width: 160, borderRadius: 4, cursor: 'pointer' }}
-                      onClick={(e) => {
-                        console.log(123123);
-                        set_upload_img(
-                          'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%BB%BA%E7%AD%91AI/%E5%BB%BA%E7%AD%91%E8%AF%A6%E6%83%85%E9%A1%B5/su%E6%88%AA%E5%9B%BE.jpeg',
-                        );
-                      }}
-                      src={
-                        'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%BB%BA%E7%AD%91AI/%E5%BB%BA%E7%AD%91%E8%AF%A6%E6%83%85%E9%A1%B5/su%E6%88%AA%E5%9B%BE.jpeg'
-                      }
-                    />
-                    <img
-                      style={{ width: 160, borderRadius: 4, cursor: 'pointer' }}
-                      onClick={(e) => {
-                        console.log(123123);
-                        set_upload_img(
-                          'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%BB%BA%E7%AD%91AI/%E5%BB%BA%E7%AD%91%E8%AF%A6%E6%83%85%E9%A1%B5/su%E6%88%AA%E5%9B%BE.jpeg',
-                        );
-                      }}
-                      src={
-                        'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%BB%BA%E7%AD%91AI/%E5%BB%BA%E7%AD%91%E8%AF%A6%E6%83%85%E9%A1%B5/su%E6%88%AA%E5%9B%BE.jpeg'
-                      }
-                    />
-                  </div>
                 </div>
               )}
 
@@ -560,37 +547,38 @@ const Draw = () => {
                     beforeUpload={(file) => {
                       const img_size = file.size / 1024 / 1024;
                       const isImg = file.type.includes('image');
-                      console.log('file', file);
+                      // console.log('file', file);
                       if (!isImg) {
-                        message.error(`请上传图片`);
+                        message.error(t(`请上传图片`));
                         return false;
                       }
                       if (img_size > 10) {
-                        message.info('图片大小不能超过10M哦');
+                        message.info(t('图片大小不能超过10M哦'));
                         return false;
                       }
                       return true;
                     }}
                     customRequest={(option) => customRequest(option, 2)}
                   >
-                    <div className="btn1">上传图片</div>
+                    <div className="btn1">{t('上传图片')}</div>
                   </Upload>
                   <div
-                    className="btn2"
+                    className={`btn2 ${has_start ? 'active_btn2' : ''}`}
                     onMouseLeave={() => set_show_start_tab(false)}
                     onMouseEnter={() => {
                       set_show_start_tab(true);
                     }}
                     onClick={() => {
                       if (has_start) {
-                        message.info('正在渲染中');
+                        message.info(t('正在渲染中'));
                         return;
                       }
                       if (upload_img) {
                         start_task(1);
                       } else {
-                        message.info('请上传图片');
+                        message.info(t('请上传图片'));
                       }
+                      start_task(3);
                     }}
                   >
                     开始渲染 <DownOutlined className="btn2_icon" />
@@ -638,29 +626,29 @@ const Draw = () => {
             <div className="right">
               <ActionRightTickets />
               <div className="bottom">
-                <div className="title1">效果展示：</div>
+                <div className="title1">{t('效果展示：')}</div>
                 <div className="title2">
-                  上传单体，例如沙发、椅子等，选择对应的环境风格，会给单体生成不同背景的图
+                  {t('上传单体，例如沙发、椅子等，选择对应的环境风格，会给单体生成不同背景的图')}
                 </div>
                 <div className="content">
                   <div className="pic-item">
                     <img
                       src={
-                        'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%AE%A4%E5%86%85AI/%E5%8D%95%E4%BD%93%E8%83%8C%E6%99%AF/1.png'
+                        'https://blue-1304000175.cos.ap-tokyo.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%AE%A4%E5%86%85AI/%E5%8D%95%E4%BD%93%E8%83%8C%E6%99%AF/1.png'
                       }
                       className="picture"
                     />
-                    <div className="name">原图效果</div>
+                    <div className="name">{t('原图效果')}</div>
                   </div>
                   <i className="iconfont icon-down-jiantou" />
                   <div className="pic-item">
                     <img
                       src={
-                        'https://eva-1313581156.cos.ap-nanjing.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%AE%A4%E5%86%85AI/%E5%8D%95%E4%BD%93%E8%83%8C%E6%99%AF/2.jpeg'
+                        'https://blue-1304000175.cos.ap-tokyo.myqcloud.com/Eva%E7%9B%B8%E5%85%B3/eva_imgs/web/ai%E8%AF%A6%E6%83%85%E9%A1%B5%E5%8F%B3%E4%BE%A7/%E5%AE%A4%E5%86%85AI/%E5%8D%95%E4%BD%93%E8%83%8C%E6%99%AF/2.jpeg'
                       }
                       className="picture"
                     />
-                    <div className="name">渲染后效果</div>
+                    <div className="name">{t('渲染后效果')}</div>
                   </div>
                 </div>
               </div>

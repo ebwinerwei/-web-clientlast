@@ -7,7 +7,6 @@
 .container_home {
   position: relative;
   border-radius: 6px;
-  overflow: hidden;
   .img {
     position: absolute;
     top: 0;
@@ -77,26 +76,5 @@
       @include arrow-helper();
       transform: rotate(135deg);
     }
-  }
-
-  .tips {
-    position: absolute;
-    top: 24px;
-    z-index: 10;
-    font-family: PingFangSC, PingFang SC;
-    font-weight: 600;
-    font-size: 10px;
-    color: #000;
-    letter-spacing: 1px;
-  }
-  .tips-r {
-    position: absolute;
-    top: 24px;
-    z-index: 10;
-    font-family: PingFangSC, PingFang SC;
-    font-weight: 600;
-    font-size: 10px;
-    color: #FFFFFF;
-    letter-spacing: 1px;
   }
 }

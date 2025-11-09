@@ -5,44 +5,45 @@ import RechargeModal from '../RechargeModal';
 import WXLoginComponent from '../WXLoginComponent';
 import { logout } from '@/services/ant-design-pro/api';
 import { useModel, history } from '@umijs/max';
+import { t } from '@/utils/lang';
 import './index.scss';
 
 const tabsArr = [
   {
-    name: '首页',
+    name: t('首页'),
     id: 1,
     class: 'dash',
     path: '/home',
   },
   {
-    name: 'AI渲染',
+    name: t('AI渲染'),
     id: 2,
     class: 'ai',
     path: '/list',
   },
   {
-    name: '实时渲染',
+    name: t('实时渲染'),
     id: 5,
     class: 'live',
   },
+  // {
+  //   name: t('GPT助手'),
+  //   id: 3,
+  //   class: 'gpt',
+  // },
+  // {
+  //   name: t('客户端'),
+  //   id: 4,
+  //   class: 'client',
+  //   path: '/client',
+  // },
+  // {
+  //   name: t('会员'),
+  //   id: 6,
+  //   class: 'vip',
+  // },
   {
-    name: 'GPT助手',
-    id: 3,
-    class: 'gpt',
-  },
-  {
-    name: '客户端',
-    id: 4,
-    class: 'client',
-    path: '/client',
-  },
-  {
-    name: '会员',
-    id: 6,
-    class: 'vip',
-  },
-  {
-    name: '联系我们',
+    name: t('联系我们'),
     id: 7,
     class: 'contact',
   },
@@ -66,13 +67,22 @@ const Header = (props) => {
       setTab(data);
     }
     if (data === 3) {
-      window.open('https://www.openevai.com/gpt');
+      // window.open('https://www.openevai.com/gpt');
+      Modal.success({
+        title: (
+          <div style={{ fontWeight: 'bold' }}>
+          {t('想要无限次使用功能，请联系以下邮箱咨询购买')}
+          </div>
+        ),
+        okText: t('知道了'),
+        content: <div>ai_design_sale@blue-light.co.jp</div>,
+      });
     }
     if (data === 2) {
-      window.open('https://www.openevai.com/ailive');
+      window.open('/ailive');
     }
     if (data === 5) {
-      if (!userInfo.userId) {
+      if (!userInfo?.userId) {
         setShowRechargeModal(false);
         setWxLoginVisible(true);
       } else {
@@ -81,12 +91,12 @@ const Header = (props) => {
     }
     if (data === 6) {
       Modal.success({
-        title: <div style={{ fontWeight: 'bold' }}>联系我们</div>,
+        title: <div style={{ fontWeight: 'bold' }}>{t('联系我们')}</div>,
         content: (
           <div>
-            <div>微信：estink01/yyhyyh159</div>
+            {/* <div>微信：estink01/yyhyyh159</div>
             <div>邮箱：547951566@qq.com</div>
-            <div>b站：AI话事人浩哥</div>
+            <div>b站：AI话事人浩哥</div> */}
           </div>
         ),
       });
@@ -106,7 +116,7 @@ const Header = (props) => {
   const do_logout = async () => {
     const res = await logout();
     if (res.error.errorCode == 0) {
-      message.success('已退出登录');
+      message.success(t('已退出登录'));
       window.location.reload();
     } else {
       message.error(res.error.errorMsg);
@@ -121,7 +131,7 @@ const Header = (props) => {
   return (
     <div className="header-wrapper" style={props.style}>
       <img
-        src={'/imgs/header-icon.png'}
+        src={'/imgs/header-icon-jp.png'}
         className="header-icon"
         onClick={() => {
           history.push('/');
@@ -137,7 +147,7 @@ const Header = (props) => {
                   onClick={() => handleClick(index)}
                   key={index}
                 >
-                  {index === 4 && <div className="label">永久免费</div>}
+                  {index === 4 && <div className="label">{t('永久免费')}</div>}
                   {item.name}
                   {index === tab && <div className="line" />}
                 </div>
@@ -152,23 +162,23 @@ const Header = (props) => {
               {userInfo?.type == 1 || userInfo?.type == 2 ? (
                 <img src={'/imgs/iconvip.png'} className="vip-icon" />
               ) : null}
-              <div className="name">{`${userInfo?.nickname}，欢迎您`}</div>
+              <div className="name">{`${userInfo?.nickname}`}</div>
             </div>
             <div className="continue_down">
               <div className="mine-result" onClick={go_mine}>
                 <img src={'/imgs/result.png'} className="log-out-icon" />
-                <span className="log-out-label">我的制作</span>
+                <span className="log-out-label">{t('我的制作')}</span>
               </div>
               <div className="log-out" onClick={do_logout}>
                 <img src={'/imgs/log-out.png'} className="log-out-icon" />
-                <span className="log-out-label">退出登陆</span>
+                <span className="log-out-label">{t('退出登陆')}</span>
               </div>
             </div>
           </div>
         ) : (
           <div className="login" onClick={() => setWxLoginVisible(true)}>
             <img src={'/imgs/icon_dl@2x.png'} className="icon" />
-            登陆/注册
+            {t('登陆/注册')}
           </div>
         )}
       </div>

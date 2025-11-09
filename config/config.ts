@@ -15,6 +15,7 @@ export default defineConfig({
     type: 'browser',
   },
   // outputPath: './py/client',
+  publicPath: './',
   layout: {
     // https://umijs.org/zh-CN/plugins/plugin-layout
     locale: true,

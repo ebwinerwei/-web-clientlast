@@ -1,3 +1,4 @@
+import { t } from '@/utils/lang'
 export const material_text_process = ({
   client_id,
   load_img,
@@ -98,7 +99,7 @@ export const material_text_process = ({
                 { name: 'samples', type: 'LATENT', link: 7, label: 'Latent' },
                 { name: 'vae', type: 'VAE', link: 8, label: 'VAE' },
               ],
-              outputs: [{ name: 'IMAGE', type: 'IMAGE', links: [9], slot_index: 0, label: '图像' }],
+              outputs: [{ name: 'IMAGE', type: 'IMAGE', links: [9], slot_index: 0, label: t('图像') }],
               properties: { 'Node name for S&R': 'VAEDecode' },
             },
             {
@@ -109,7 +110,7 @@ export const material_text_process = ({
               flags: {},
               order: 14,
               mode: 0,
-              inputs: [{ name: 'images', type: 'IMAGE', link: 9, label: '图像' }],
+              inputs: [{ name: 'images', type: 'IMAGE', link: 9, label: t('图像') }],
               properties: {},
               widgets_values: ['ComfyUI'],
             },
@@ -134,9 +135,9 @@ export const material_text_process = ({
               order: 9,
               mode: 0,
               inputs: [
-                { name: 'pixels', type: 'IMAGE', link: 14, label: '图像', slot_index: 0 },
+                { name: 'pixels', type: 'IMAGE', link: 14, label: t('图像'), slot_index: 0 },
                 { name: 'vae', type: 'VAE', link: 15, label: 'VAE', slot_index: 1 },
-                { name: 'mask', type: 'MASK', link: 13, label: '遮罩' },
+                { name: 'mask', type: 'MASK', link: 13, label: t('遮罩') },
               ],
               outputs: [
                 {
@@ -165,10 +166,10 @@ export const material_text_process = ({
                   type: 'IMAGE',
                   links: [14, 36],
                   shape: 3,
-                  label: '图像',
+                  label: t('图像'),
                   slot_index: 0,
                 },
-                { name: 'MASK', type: 'MASK', links: [13], shape: 3, label: '遮罩', slot_index: 1 },
+                { name: 'MASK', type: 'MASK', links: [13], shape: 3, label: t('遮罩'), slot_index: 1 },
               ],
               properties: { 'Node name for S&R': 'LoadImage' },
               widgets_values: [`${mask_img} [input]`, 'image'],
@@ -182,9 +183,9 @@ export const material_text_process = ({
               order: 12,
               mode: 0,
               inputs: [
-                { name: 'model', type: 'MODEL', link: 30, label: '模型' },
-                { name: 'positive', type: 'CONDITIONING', link: 34, label: '正面提示词' },
-                { name: 'negative', type: 'CONDITIONING', link: 35, label: '负面提示词' },
+                { name: 'model', type: 'MODEL', link: 30, label: t('模型') },
+                { name: 'positive', type: 'CONDITIONING', link: 34, label: t('正面提示词') },
+                { name: 'negative', type: 'CONDITIONING', link: 35, label: t('负面提示词') },
                 { name: 'latent_image', type: 'LATENT', link: 16, label: 'Latent' },
               ],
               outputs: [
@@ -229,7 +230,7 @@ export const material_text_process = ({
               order: 4,
               mode: 0,
               outputs: [
-                { name: 'MODEL', type: 'MODEL', links: [29], slot_index: 0, label: '模型' },
+                { name: 'MODEL', type: 'MODEL', links: [29], slot_index: 0, label: t('模型') },
                 { name: 'CLIP', type: 'CLIP', links: [3, 5], slot_index: 1, label: 'CLIP' },
                 { name: 'VAE', type: 'VAE', links: [8, 15], slot_index: 2, label: 'VAE' },
               ],
@@ -270,7 +271,7 @@ export const material_text_process = ({
                   type: 'CONDITIONING',
                   links: [31],
                   slot_index: 0,
-                  label: '条件',
+                  label: t('条件'),
                 },
               ],
               properties: { 'Node name for S&R': 'CLIPTextEncode' },
@@ -294,7 +295,7 @@ export const material_text_process = ({
                   type: 'CONDITIONING',
                   links: [32],
                   slot_index: 0,
-                  label: '条件',
+                  label: t('条件'),
                 },
               ],
               properties: { 'Node name for S&R': 'CLIPTextEncode' },

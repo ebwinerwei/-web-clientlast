@@ -6,6 +6,7 @@ import { message } from 'antd';
 import { useRecoilState } from 'recoil';
 import { useDebounceFn } from 'ahooks';
 import COS from '@/components/Cos';
+import { t } from '@/utils/lang';
 import { fileState } from '../../store/Atoms';
 import emitter, { EVENT_FILE_UPLOAD } from '../../event';
 
@@ -69,7 +70,7 @@ export default function FileSelect(props: FileSelectProps) {
       try {
         // Check if file is larger than 3mb
         if (file.size > 3 * 1024 * 1024) {
-          throw new Error('文件过大');
+          throw new Error(t('文件过大'));
         }
         console.log('file.name.split(".")[0]', file.name.split('.')[0]);
         const image = new Image();
@@ -80,7 +81,7 @@ export default function FileSelect(props: FileSelectProps) {
           tmp_canvas.width = image.width;
           tmp_canvas.height = image.height;
           if (image.width >= 2000 || image.height >= 2000) {
-            message.info('图片尺寸过大，宽高不得超过2000');
+            message.info(t('图片尺寸过大，宽高不得超过2000'));
             return;
           }
           const ctx = tmp_canvas.getContext('2d');
@@ -110,8 +111,8 @@ export default function FileSelect(props: FileSelectProps) {
           const key = `${new Date().getTime()}_${file.size}.png`;
           COS.uploadFile(
             {
-              Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-              Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+              Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+              Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
               Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
               Body: file /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
               // 支持自定义headers 非必须
@@ -119,7 +120,7 @@ export default function FileSelect(props: FileSelectProps) {
             (err, data) => {
               console.log(err || data.Location);
               if (!data.Location) {
-                message.error('图片上传失败');
+                message.error(t('图片上传失败'));
                 return;
               }
               onSelection(file, data.Location);
@@ -237,7 +238,7 @@ export default function FileSelect(props: FileSelectProps) {
           accept="image/png, image/jpeg, image/webp"
         />
         <img src={'/imgs/icon_tpsc.png'} className="icon-draw" />
-        <p className="file-select-message">拖动底图到此处或点击上传图片</p>
+        <p className="file-select-message">{t('拖拽底图到这里，或者点击上传')}</p>
       </div>
     </label>
   );

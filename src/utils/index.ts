@@ -2,6 +2,8 @@ import JSZip from 'jszip';
 import FileSaver from 'file-saver';
 import axios from 'axios';
 import { history } from '@umijs/max';
+import { t } from '@/utils/lang'
+import { now } from 'lodash';
 
 export function getQueryVariable(url: string, variable: string) {
   var query = url.split('?')[1];
@@ -14,6 +16,64 @@ export function getQueryVariable(url: string, variable: string) {
   }
   return false;
 }
+
+export function strPromptedit_nouse(txtprompt) {
+  var newPrompttxt = txtprompt.replaceAll('、', ',').replaceAll('，', ',');
+  newPrompttxt = newPrompttxt.replaceAll('：', ':').replaceAll('：', ':');
+  newPrompttxt = newPrompttxt.replaceAll('（', '(').replaceAll('（', '(');
+  newPrompttxt = newPrompttxt.replaceAll('）', ')').replaceAll('）', ')');
+  
+  newPrompttxt = newPrompttxt.replace(/,+/g, ',');
+
+  var lastChar = newPrompttxt.slice(-1);
+  if (',' == lastChar) {
+    newPrompttxt = newPrompttxt.slice(0, -1);
+    //console.log('newPrompttxt::', newPrompttxt);
+  }
+  
+  var words = newPrompttxt.split(',');
+  var strss= '';
+  for (var i=0; i<words.length; i++) {
+    if(words[i].includes(':') || 
+       words[i].includes('(') ||
+       words[i].includes(')') ||
+       words[i].includes('[') ||
+       words[i].includes(']') ||
+       words[i].includes('{') ||
+       words[i].includes('}')){}
+    else{words[i]= '(' + words[i]+ ':1.2)';}
+
+    if(i==0){strss = words[i]; }
+    else{strss += ',' + words[i];}
+  }
+
+  return strss;
+};
+
+export function strPromptedit(txtprompt) {
+  var newPrompttxt = txtprompt.replaceAll('、', ',').replaceAll('，', ',');
+  newPrompttxt = newPrompttxt.replaceAll('：', ':').replaceAll('：', ':');
+  newPrompttxt = newPrompttxt.replaceAll('（', '(').replaceAll('（', '(');
+  newPrompttxt = newPrompttxt.replaceAll('）', ')').replaceAll('）', ')');
+  newPrompttxt = newPrompttxt.replaceAll('[', '').replaceAll(']', '');
+  newPrompttxt = newPrompttxt.replaceAll('{', '').replaceAll('}', '');
+  
+  newPrompttxt = newPrompttxt.replace(/,+/g, ',');
+
+  var lastChar = newPrompttxt.slice(-1);
+  if (',' == lastChar) {
+    newPrompttxt = newPrompttxt.slice(0, -1);
+     }
+
+ // if (',' != lastChar) {
+ //   newPrompttxt += ',';
+ // }
+
+
+ // console.log('newPrompttxt::', newPrompttxt);
+
+  return newPrompttxt;
+};
 
 export function getFileNameFromURL(url: string) {
   // 使用正则表达式匹配URL中的文件名部分
@@ -169,7 +229,7 @@ const downloadSingleImg = (src: string) => {
     canvas.toBlob((blob) => {
       let link = document.createElement('a');
       link.href = window.URL.createObjectURL(blob);
-      link.download = 'eva_img';
+      link.download = generatefilename();
       link.click();
     }, 'image/png');
   };
@@ -180,13 +240,7 @@ const downloadSingleImg = (src: string) => {
 // 下载图片
 export const downloadImg = (payload: string[] | string, userInfo: any, dir?: string) => {
   if (typeof payload === 'string') {
-    if (userInfo.type == 1 || userInfo.type == 2) {
-      downloadSingleImg(`${payload}`);
-    } else {
-      downloadSingleImg(
-        `${payload}?watermark/2/text/5Zu-54mH55SxRVZBSeeBteaEn0FJ5riy5p-T55Sf5oiQCnd3dy5vcGVuZXZhaS5jb20/font/dGFob21hLnR0Zg/fontsize/36/fill/I2ZmZmZmZg/dissolve/70/shadow/100/gravity/northwest/dx/20/dy/20`,
-      );
-    }
+    downloadSingleImg(`${payload}`);
   } else {
     downLoadImgs(payload, dir);
   }
@@ -203,71 +257,71 @@ export const getPageName = () => {
   const secondClassify = classifyTags?.[1] ?? null;
   const thirdClassify = classifyTags?.[2] ?? null;
   if (pathname == '/') {
-    return '首页';
+    return t('首页');
   } else if (pathname.includes('agreement')) {
-    return '协议页';
+    return t('协议页');
   } else if (
     pathname.includes('authorInspirationhome') ||
     pathname.includes('insHomeByCreate') ||
     pathname.includes('insHomeByCollect')
   ) {
-    return '图集详情页';
+    return t('图集详情页');
   } else if (pathname.includes('insHomeByCreate')) {
-    return '我创建的图集详情页';
+    return t('我创建的图集详情页');
   } else if (pathname.includes('insHomeByCollect')) {
-    return '我收藏的图集详情页';
+    return t('我收藏的图集详情页');
   } else if (pathname.includes('insHomeByCase')) {
-    return '案例详情页';
+    return t('案例详情页');
   } else if (pathname.includes('searchCase')) {
-    return '搜索页';
+    return t('搜索页');
   } else if (pathname.includes('moreCollections')) {
-    return '更多图集页';
+    return t('更多图集页');
   } else if (pathname.includes('myDownloads')) {
-    return '我的下载页面';
+    return t('我的下载页面');
   } else if (pathname.includes('similar')) {
-    return '相似推荐页';
+    return t('相似推荐页');
   } else if (pathname.includes('casemineByCreate')) {
-    return '我的主页-创建';
+    return t('我的主页-创建');
   } else if (pathname.includes('casemineByCollect')) {
-    return '我的主页-收藏';
+    return t('我的主页-收藏');
   } else if (pathname.includes('casemineByCase')) {
-    return '我的主页-案例';
+    return t('我的主页-案例');
   } else if (pathname.includes('classifyPage')) {
     if (thirdClassify) {
-      return `三级分类页-分类id:${thirdClassify}`;
+      return `${t('三级分类页-分类id')}:${thirdClassify}`;
     } else if (secondClassify) {
-      return `二级分类页-分类id:${secondClassify}`;
+      return `${t('二级分类页-分类id')}:${secondClassify}`;
     } else {
-      return `一级分类页-分类id:${classify}`;
+      return `${t('一级分类页-分类id')}:${classify}`;
     }
   } else if (pathname.includes('tupianHome')) {
-    return '图片首页';
+    return t('图片首页');
   } else if (pathname.includes('caseHome')) {
-    return '案例首页';
+    return t('案例首页');
   } else if (pathname.includes('aiToolPage')) {
-    return 'AI室内工具';
+    return t('AI室内工具');
   } else if (pathname.includes('anliSearch')) {
-    return '案例搜索页';
+    return t('案例搜索页');
   } else if (pathname.includes('classifyCase')) {
-    return '案例分类页';
+    return t('案例分类页');
   } else if (pathname.includes('authorHomePage')) {
-    return '案例作者页';
+    return t('案例作者页');
   } else if (pathname.includes('seachInspiration')) {
-    return '图集列表页';
+    return t('图集列表页');
   } else if (pathname.includes('landing')) {
-    return '承接页';
+    return t('承接页');
   } else if (pathname.includes('myPersonCenter')) {
-    return '我的个人中心';
+    return t('我的个人中心');
   } else if (pathname.includes('otherPersonCenter')) {
-    return '他人主页';
+    return t('他人主页');
   } else if (pathname.includes('qaPage')) {
-    return '帮助中心';
+    return t('帮助中心');
   } else if (pathname.includes('findPage')) {
-    return '发现页';
+    return t('发现页');
   } else if (hash) {
-    return '图片详情页';
+    return t('图片详情页');
   } else {
-    return '未知页面';
+    return t('未知页面');
   }
 };
 
@@ -313,6 +367,13 @@ export const generateUUID = () => {
     return (c == 'x' ? r : (r & 0x3) | 0x8).toString(16);
   });
   return uuid;
+};
+
+// 生成下载文件名
+export const generatefilename = () => {
+  var date = new Date();
+  const str = date.toISOString().replace(/[^0-9]/g, '');  
+  return 'ai-design-' + str;
 };
 
 // 打开新网页（防拦截）

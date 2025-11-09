@@ -2,12 +2,16 @@ import Footer from '@/components/Footer';
 import type { Settings as LayoutSettings } from '@ant-design/pro-components';
 import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
 import { history, Link } from '@umijs/max';
+import dayjs from 'dayjs';
+import weekday from "dayjs/plugin/weekday";
+import localeData from "dayjs/plugin/localeData";
 import defaultSettings from '../config/defaultSettings';
 import { getVipInfo, userInfo } from './services/ant-design-pro/api';
 
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
-
+dayjs.extend(weekday);
+dayjs.extend(localeData);
 /**
  * @see  https://umijs.org/zh-CN/plugins/plugin-initial-state
  * */

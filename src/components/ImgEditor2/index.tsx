@@ -174,8 +174,8 @@ const ImgEditor = (props: any, ref: any) => {
             // 上传带蒙层的图片
             COS.uploadFile(
               {
-                Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-                Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+                Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+                Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
                 Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
                 Body: file /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
                 // 支持自定义headers 非必须
@@ -190,8 +190,8 @@ const ImgEditor = (props: any, ref: any) => {
                   // 上传蒙层
                   COS.uploadFile(
                     {
-                      Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-                      Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+                      Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+                      Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
                       Key: key1 /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
                       Body: file2 /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
                       // 支持自定义headers 非必须
@@ -258,7 +258,7 @@ const ImgEditor = (props: any, ref: any) => {
       const img = new Image();
       img.src = initMask;
       img.crossOrigin = 'Anonymous';
-      console.log('imgimgimgimgimgimg', img);
+      //console.log('imgimgimgimgimgimg', img);
       img.onload = function () {
         const fabricImg = new fabric.Image(img, {
           left: 0,
@@ -571,6 +571,7 @@ const ImgEditor = (props: any, ref: any) => {
       duration: 0,
     });
     const imgUrl = upload_img.includes('http') ? upload_img : `https://${upload_img}`;
+   
     const res = await clickMask({
       imgUrl: imgUrl,
       type: '1',
@@ -712,7 +713,7 @@ const ImgEditor = (props: any, ref: any) => {
       }
       const image = new Image();
       image.onload = async (e) => {
-        console.log('eeeeee', image);
+        //console.log('eeeeee', image);
         // for keeping original sized image
         const tmp_canvas = document.createElement('canvas');
         tmp_canvas.width = image.width;
@@ -828,8 +829,8 @@ const ImgEditor = (props: any, ref: any) => {
       <Modal
         title=""
         width={920}
+        footer={true}        
         visible={sucaiVisible}
-        footer={null}
         className={'pngModal'}
         closeIcon={<CloseOutlined style={{ color: '#fff', fontSize: 18 }} />}
         onCancel={() => {

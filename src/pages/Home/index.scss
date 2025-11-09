@@ -1,183 +1,207 @@
-.content {
-  width: 100%;
-  padding: 19px 20px;
-  background-color: #111414;
+.ant-layout {
+  width:100% !important;
 }
-.topArea {
+
+.dash-wrapper {
   width: 100%;
+  height: 382px;
+  background: url('/imgs/background_banner@2x.png') no-repeat;
+  background-size: 100% 100%;
+  padding-top: 128px;
   display: flex;
-  justify-content: space-between;
-  .left {
-    flex: 0 0 50%;
-    min-width: 0;
-    padding: 0 20px;
-    .title {
-      margin-bottom: 27px;
-      font-family: PingFangSC, PingFang SC;
-      font-weight: 600;
-      font-size: 48px;
-      color: #FFFFFF;
-      text-align: left;
-      font-style: normal;
-    }
-    .advantage {
-      list-style: disc;
-      font-family: PingFangSC, PingFang SC;
-      font-weight: 400;
-      font-size: 18px;
-      color: #FFFFFF;
-      padding-left: 20px;
-      text-align: left;
-      font-style: normal;
-      li {
-        margin-bottom: 24px;
-      }
-    }
-    .startBtn {
-      width: 200px;
-      height: 60px;
-      text-align: center;
-      background: #005AFF;
-      border-radius: 12px;
-      font-family: PingFangSC, PingFang SC;
-      font-weight: 600;
-      font-size: 20px;
-      color: #FFFFFF;
-      line-height: 28px;
-      font-style: normal;
-      border: none;
-      margin-bottom: 70px;
-    }
-    .status {
-      display: flex;
-      width: 100%;
-      .desc {
-        flex: 0 0 25%;
-        .num {
-          font-family: PingFangSC, PingFang SC;
-          font-weight: 600;
-          font-size: 20px;
-          color: #FFFFFF;
-          line-height: 28px;
-          font-style: normal;
-          margin-bottom: 4px;
-        }
-        .name {
-          font-family: PingFangSC, PingFang SC;
-          font-weight: 400;
-          font-size: 14px;
-          color: #FFFFFF;
-          line-height: 20px;
-          font-style: normal;
-        }
-      }
-    }
+  flex-direction: column;
+  align-items: center;
+
+  .text1 {
+    font-family: Microsoft YaHei;
+    font-size: 48px;
+    color: #ffffff;
+    line-height: 40px;
+    margin-bottom: 47px;
+    text-shadow: 2px 3px 18px rgba(0, 0, 0, 0.64);
+    letter-spacing: 5px;
   }
-  .right {
+
+  .text2 {
+    font-family: Microsoft YaHei;
+    font-weight: 500;
+    font-size: 26px;
+    color: #ffffff;
+    line-height: 40px;
+    margin-bottom: 77px;
+  }
+
+  .button {
+    width: 280px;
+    height: 56px;
+    background: linear-gradient(-30deg, #00a8ff, #005aff);
+    border-radius: 10px;
+    line-height: 56px;
+    text-align: center;
+    font-family: Microsoft YaHei;
+    font-weight: bold;
+    font-size: 24px;
+    color: #ffffff;
+  }
+}
+
+.dash2-bottom {
+  width: 100%;
+  padding: 50px 0 0;
+  background: #ffffff;
+  position: relative;
+
+  .content {
+    position: absolute;
+    left: 50%;
+    top: -150px;
+    transform: translateX(-50%);
+    width: 1360px;
+    height: 572px;
+    background: #ebf7ff;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
     position: relative;
-    flex: 0 0 50%;
-    min-width: 0;
-    .videoItem {
-      width: 100%;
-      height: 500px;
-      border-radius: 8px;
-      overflow: hidden;
-      video {
-        width: 100%;
-        height: 100%;
-      }
-    }
-    .dots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title {
       position: absolute;
-      display: flex;
-      bottom: 40px;
       left: 50%;
       transform: translateX(-50%);
-      width: 560px;
-      background: #171717;
-      border-radius: 12px;
-      opacity: 0.8;
-      padding: 10px;
-      .dotsDet {
-        flex: 0 0 25%;
-        min-width: 0;
-        padding: 10px 30px;
-        font-family: PingFangSC, PingFang SC;
-        font-weight: 400;
-        font-size: 13px;
-        border-radius: 8px;
-        color: #FFFFFF;
+      top: 40px;
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 30px;
+      color: #333333;
+      line-height: 40px;
+      display: flex;
+      margin-bottom: 46px;
+    }
+
+    .check {
+      position: absolute;
+      right: 40px;
+      top: 40px;
+      width: 130px;
+      height: 42px;
+      background: rgb(0, 140, 255);
+      border-radius: 10px;
+      border: 1px solid rgb(0, 140, 255);
+      font-family: Microsoft YaHei;
+      font-weight: 400;
+      font-size: 18px;
+      color: #fff;
+      line-height: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .carousel-wrapper {
+      width: 100%;
+      position: relative;
+
+      .card {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .picture {
+        display: block;
+        width: 330px;
+        height: 175px;
+      }
+
+      .left {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 52px;
+        font-size: 30px;
+        position: absolute;
+        left: 30px;
+        top: 142px;
         cursor: pointer;
-        img {
-          width: 12px;
-          height: 12px;
-          margin-right: 7px;
-          margin-bottom: 2px;
+        background-color: rgba(255, 255, 255, 0.64);
+        transition: all 0.2s ease-in-out;
+        span {
+          font-size: 24px !important;
+        }
+
+        &:hover {
+          color: #fff;
+          background-color: rgb(6, 149, 225);
         }
       }
-      .dotsDetActive {
-        background-color: #fff;
-        color: #222222;
+
+      .right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 52px;
+        position: absolute;
+        right: 30px;
+        top: 142px;
+        cursor: pointer;
+        background-color: rgba(255, 255, 255, 0.64);
+        cursor: pointer;
+        background-color: rgba(255, 255, 255, 0.64);
+        transition: all 0.2s ease-in-out;
+
+        span {
+          font-size: 24px !important;
+        }
+
+        &:hover {
+          color: #fff;
+          background-color: rgb(6, 149, 225);
+        }
       }
     }
   }
 }
-.previewArea {
-  padding-bottom: 50px;
-  .title {
-    margin: 140px 0 26px;
-    font-family: PingFangSC, PingFang SC;
-    font-weight: 600;
-    font-size: 40px;
-    color: #FFFFFF;
-    text-align: center;
-  }
-  .imgsArea {
-    width: 1300px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-gap: 24px;
-  }
-  .imgDet {
-    position: relative;
-    .desc {
-      padding: 16px 24px;
-      font-family: PingFangSC, PingFang SC;
-      font-weight: 500;
-      font-size: 14px;
-      color: #FFFFFF;
-      line-height: 20px;
-      text-align: center;
-      .split {
-        display: inline-block;
-        width: 1px;
-        height: 13px;
-        background: #D8D8D8;
-        margin: 0 10px;
-        vertical-align: middle;
-      }
+
+.imgs_wrap {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-left: 26px;
+  .imgItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    img {
+      width: 300px;
+      height: 160px;
+      border-radius: 4px;
     }
-    .start {
-      display: none;
-      position: absolute;
-      right: 16px;
-      top: 16px;
-      width: 80px;
-      height: 36px;
-      background: #005AFF;
-      border-radius: 8px;
-      font-family: PingFangSC, PingFang SC;
-      font-weight: 500;
-      font-size: 14px;
-      color: #FFFFFF;
-      line-height: 20px;
-      text-align: center;
-      border: none;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .dash2-bottom {
+    .content {
+      width: 1060px;
     }
-    &:hover {
-      .start {
-        display: block;
+  }
+
+  .imgs_wrap {
+    .imgItem {
+      img {
+        width: 226px;
+        height: 140px;
       }
     }
   }

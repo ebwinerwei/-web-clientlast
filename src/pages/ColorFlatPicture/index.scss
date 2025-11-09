@@ -67,12 +67,10 @@
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            padding-top: 200px;
-            margin-top: -200px;
           }
           & > span {
             width: 100%;
-            // height: 100%;
+            height: 100%;
             .ant-upload-drag {
               background-color: transparent;
               border: 0px;
@@ -128,9 +126,9 @@
         }
         .bottom-draw {
           margin-left: 30px;
-          margin-bottom: 30px;
+          margin-bottom: 10px;
           width: calc(100% - 60px);
-          height: 171px;
+          height: 120px;
           background: #252525;
           border-radius: 0px 0px 10px 10px;
           border: 2px dotted #383838;
@@ -141,6 +139,7 @@
           .left-wrapper {
             display: flex;
             margin-left: 16px;
+            margin-top: 16px;
             width: 100%;
             .label {
               font-size: 18px;
@@ -290,7 +289,7 @@
           }
           .btn2 {
             position: relative;
-            width: 140px;
+            width: 160px;
             height: 46px;
             background: #005aff;
             color: #fff;
@@ -306,6 +305,9 @@
                 rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px,
                 rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
             }
+          }
+          .active_btn2 {
+            background-color: #999;
           }
         }
       }

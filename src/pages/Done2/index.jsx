@@ -7,6 +7,7 @@ import { QuestionCircleOutlined, DownOutlined, ArrowLeftOutlined } from '@ant-de
 import PicSlider from '@/components/PicSliderDone';
 import { useUpdate } from 'ahooks';
 import { Divider, message } from 'antd';
+import { t } from '@/utils/lang';
 import './index.scss';
 
 const path_map = {
@@ -27,7 +28,43 @@ const path_map = {
   局部渲染: '/architecturalPart',
   效果洗图: '/architecturalXitu',
   无损压缩: '/compress',
+  '什器・素材等の置き換え': '/objectChangepro',
+  '色見変更': '/colorChange',
+  '設計スタイル適用Pro': '/styletransferpro',
+  'オブジェクト削除Pro': '/cleanpro',
+  'デザイン・編集Pro': '/designeditpro',
+  '高画質・解像度生成': '/enhanceddetailupscale',
 };
+
+// 1	建筑渲染
+// 2	景观渲染
+// 3	大鸟瞰渲染
+// 4	家装渲染
+// 5	工装渲染
+// 6	风格迁移
+// 7	单体背景填充
+// 8	建筑局部渲染
+// 9	室内材质贴图替换
+// 10	物体移除
+// 11	建筑材质保留渲染
+// 12	室内材质保留渲染
+// 13	彩平图
+// 14	清晰度提升
+// 15	AI扩图
+// 16	一键抠图
+// 35	扭曲处理
+// 422	总彩平图
+// 439	实时渲染
+// 440	文生图
+// 441	局部渲染
+// 856	效果洗图
+// 857	无损压缩
+// 903	什器・素材等の置き換え
+// 904	色見変更
+// 905	設計スタイル適用Pro
+// 906	オブジェクト削除Pro
+// 907	デザイン・編集Pro 1
+// 908	高画質・解像度生成 1
 
 const Done2 = () => {
   const { search } = useLocation();
@@ -35,12 +72,14 @@ const Done2 = () => {
 
   const searchParams = new URLSearchParams(search);
   const id = searchParams.get('id');
+  const history2 = searchParams.get('fromlink');
   const {
     start_img,
     result_imgs,
     result_single_img,
     set_result_single_img,
     function_page,
+    set_function_page,
     allClassify,
     set_check_history_data,
   } = useModel('global');
@@ -70,8 +109,14 @@ const Done2 = () => {
       }
       set_origin_img(res.data.image);
       set_task_desc(res.data);
+      // set_function_page(res.data.classifyId1);
+      set_function_page(Number(res.data.classifyId1));
     };
     init();
+
+    if (history2 === 'history') {
+      setCheckTask(-1);
+    }
   }, []);
 
   useEffect(() => {
@@ -81,7 +126,7 @@ const Done2 = () => {
       imgNode.src = img;
       set_img_wh([0, 0]);
       imgNode.onload = () => {
-        console.log('图片尺寸:', imgNode.width, 'x', imgNode.height);
+       // console.log('图片尺寸:', imgNode.width, 'x', imgNode.height);
         set_img_wh([imgNode.width, imgNode.height]);
       };
     }
@@ -110,6 +155,7 @@ const Done2 = () => {
       setCheckTask(i);
       const arr = historyTasks[i]?.resultImg.split(';');
       set_task_desc(historyTasks[i]);
+      set_function_page(Number(historyTasks[i]?.classifyId1));
       setCheckTaskImgArr(arr);
       set_img_arr([]);
       if (arr.length == 1) {
@@ -119,6 +165,7 @@ const Done2 = () => {
     }
   };
 
+   // console.log('function_page::', function_page);
   return (
     <>
       <Header />
@@ -133,21 +180,23 @@ const Done2 = () => {
                 } else {
                   const jubu_img = localStorage.getItem('jubu_origin_img');
                   const task_name = task_desc?.classifyWord1;
-                  const fetch_img = task_name == '局部渲染' && jubu_img ? jubu_img : origin_img;
+                  const fetch_img = task_name == t('局部渲染') && jubu_img ? jubu_img : origin_img;
                   localStorage.removeItem('jubu_origin_img');
                   set_check_history_data(task_desc);
                   history.push(path_map[task_desc?.classifyWord1]); // + `?img=${fetch_img}`
                 }
               }}
             >
-              {checkImg && (checkTaskImgArr.length > 1 || img_arr.length > 1) ? '返回' : '重新渲染'}
+              {checkImg && (checkTaskImgArr.length > 1 || img_arr.length > 1)
+                ? t('返回')
+                : t('重新渲染')}
             </div>
             <div style={{ display: 'flex', gap: 12, position: 'relative' }}>
               {/* <div
                 className="btn btn1"
                 onClick={() => {
                   if (!checkImg) {
-                    message.info('请选择图片');
+                    message.info(t('请选择图片'));
                     return;
                   }
                   history.push('/architecturalPart?img=' + checkImg);
@@ -159,68 +208,68 @@ const Done2 = () => {
                 className="btn btn1"
                 onClick={() => {
                   if (!checkImg) {
-                    message.info('请选择图片');
+                    message.info(t('请选择图片'));
                     return;
                   }
                   setShowTab(!showTab);
                 }}
               >
-                继续加工 <DownOutlined style={{ marginLeft: 0, fontSize: 12 }} />
+              {t('继续加工')} <DownOutlined style={{ marginLeft: 0, fontSize: 12 }} />
               </div>
               {showTab ? (
-                <div className="continue_down">
-                  {[0].includes(function_page) ? (
+                <div className="continue_down grow">
+                  {[0, 1, 9, 10, 11, 12].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/architecturalRender?img=' + checkImg);
                       }}
                     >
-                      建筑渲染
+                      {t('建筑渲染')}
                     </div>
                   ) : null}
-                  {[1].includes(function_page) ? (
+                  {[0, 1, 2, 9, 10, 11, 12].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/landscapeRender?img=' + checkImg);
                       }}
                     >
-                      景观渲染
+                      {t('景观渲染')}
                     </div>
                   ) : null}
-                  {[2].includes(function_page) ? (
+                  {[2, 3].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/birdsViewRender?img=' + checkImg);
                       }}
                     >
-                      大鸟瞰渲染
+                      {t('大鸟瞰渲染')}
                     </div>
                   ) : null}
-                  {[3, 6, 7].includes(function_page) ? (
+                  {[3, 4, 5, 9, 10, 11, 12].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/indoorRender?img=' + checkImg);
                       }}
                     >
-                      家装渲染
+                      {t('家装渲染')}
                     </div>
                   ) : null}
-                  {[4, 6, 7].includes(function_page) ? (
+                  {[3, 4, 5, 9, 10, 11, 12].includes(function_page) ? (
                     <div
                       onClick={() => {
-                        history.push('/indoorRender?img=' + checkImg);
+                        history.push('/gongzhuangRender?img=' + checkImg);
                       }}
                     >
-                      工装渲染
+                      {t('工装渲染')}
                     </div>
                   ) : null}
-                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(function_page) ? (
+                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 856].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/upScaleImg?img=' + checkImg);
                       }}
                     >
-                      清晰度提升
+                      {t('清晰度提升')}
                     </div>
                   ) : null}
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(function_page) ? (
@@ -229,7 +278,7 @@ const Done2 = () => {
                         history.push('/clean?img=' + checkImg);
                       }}
                     >
-                      物体移除
+                      {t('物体移除')}
                     </div>
                   ) : null}
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(function_page) ? (
@@ -238,27 +287,64 @@ const Done2 = () => {
                         history.push('/extendImg?img=' + checkImg);
                       }}
                     >
-                      AI扩图
+                      {t('AI扩图')}
                     </div>
                   ) : null}
-                  {[3, 4, 5, 6, 7].includes(function_page) ? (
+                  {[1,2,3,4,5,6,13,422,905,907].includes(function_page) ? (
+                    <div
+                      onClick={() => {
+                        history.push('/designeditpro?img=' + checkImg);
+                      }}
+                    >
+                      {t('デザイン・編集Pro')}
+                    </div>
+                  ) : null}
+                  {[1,2,3,4,5,6,13,422,905,907,908].includes(function_page) ? (
+                    <div
+                      onClick={() => {
+                        history.push('/enhanceddetailupscale?img=' + checkImg);
+                      }}
+                    >
+                      {t('高画質・解像度生成')}
+                    </div>
+                  ) : null}
+                  {[905,907,908].includes(function_page) ? (
+                    <div
+                      onClick={() => {
+                        history.push('/styletransferpro?img=' + checkImg);
+                      }}
+                    >
+                      {t('設計スタイル適用Pro')}
+                    </div>
+                  ) : null}
+                  {[1,2,3,4,5,6,13,422,905,906,907,908].includes(function_page) ? (
+                    <div
+                      onClick={() => {
+                        history.push('/cleanpro?img=' + checkImg);
+                      }}
+                    >
+                      {t('オブジェクト削除Pro')}
+                    </div>
+                  ) : null}
+
+                  {/* {[3, 4, 5, 6, 7].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/indoorTransfer?img=' + checkImg);
                       }}
                     >
-                      风格迁移
+                      {t('风格迁移')}
                     </div>
-                  ) : null}
-                  {[3, 4, 5, 6, 7].includes(function_page) ? (
+                  ) : null} */}
+                  {/* {[3, 4, 5, 6, 7].includes(function_page) ? (
                     <div
                       onClick={() => {
                         history.push('/lockImg?img=' + checkImg);
                       }}
                     >
-                      室内材质保留渲染
+                      {t('室内材质保留渲染')}
                     </div>
-                  ) : null}
+                  ) : null} */}
                 </div>
               ) : null}
             </div>
@@ -267,8 +353,8 @@ const Done2 = () => {
             {checkImg ? (
               <div className="picture single_picture">
                 <PicSlider
-                  back={checkImg}
-                  forge={checkTaskImgArr.length ? checkTaskOriginImg : origin_img}
+                  back={checkTaskImgArr.length ? checkTaskOriginImg : origin_img}
+                  forge={checkImg}
                   scale={img_wh}
                   win_scale={win_scale}
                   imgLoad={() => {
@@ -276,9 +362,19 @@ const Done2 = () => {
                     set_do_update(do_update + 1);
                   }}
                 />
-                <div className="download" onClick={() => downloadImg(checkImg, userInfo)}>
+                {/* <div className="download" onClick={() => downloadImg(checkImg, userInfo)}>
+                  <img src={'/imgs/icon_ljxz.png'} alt="" className="load" />
+                </div> */}
+                <div
+                  className="download"
+                  onClick={(e) => { e.stopPropagation(); downloadImg(checkImg, userInfo); }}  // [MODIFICATION] 止冒泡
+                  onPointerDown={(e) => e.stopPropagation()}                                   // [MODIFICATION] 防止被命中层抢走
+                  onTouchStart={(e) => e.stopPropagation()}                                     // [MODIFICATION] 触摸兜底
+                  style={{ cursor: 'pointer' }}                                                 // [MODIFICATION] 明确按钮光标
+                >
                   <img src={'/imgs/icon_ljxz.png'} alt="" className="load" />
                 </div>
+
               </div>
             ) : (
               (checkTaskImgArr.length ? checkTaskImgArr : img_arr).map((img, i) => {
@@ -296,11 +392,11 @@ const Done2 = () => {
                         setCheckImg(img);
                       }}
                     >
-                      查看大图
+                      {t('查看大图')}
                     </div>
                     <PicSlider
-                      back={img}
-                      forge={checkTaskImgArr.length ? checkTaskOriginImg : origin_img}
+                      back={checkTaskImgArr.length ? checkTaskOriginImg : origin_img}
+                      forge={img}
                       scale={img_wh}
                       win_scale={[win_scale[0] / 2, win_scale[1] / 2]}
                       imgLoad={() => {
@@ -308,9 +404,19 @@ const Done2 = () => {
                         set_do_update(do_update + 1);
                       }}
                     />
-                    <div className="download" onClick={() => downloadImg(img, userInfo)}>
+                    {/* <div className="download" onClick={() => downloadImg(img, userInfo)}>
+                      <img src={'/imgs/icon_ljxz.png'} alt="" className="load" />
+                    </div> */}
+                    <div
+                      className="download"
+                      onClick={(e) => { e.stopPropagation(); downloadImg(img, userInfo); }}  // [MODIFICATION] 止冒泡
+                      onPointerDown={(e) => e.stopPropagation()}                                   // [MODIFICATION] 防止被命中层抢走
+                      onTouchStart={(e) => e.stopPropagation()}                                     // [MODIFICATION] 触摸兜底
+                      style={{ cursor: 'pointer' }}                                                 // [MODIFICATION] 明确按钮光标
+                    >
                       <img src={'/imgs/icon_ljxz.png'} alt="" className="load" />
                     </div>
+
                   </div>
                 );
               })
@@ -333,11 +439,11 @@ const Done2 = () => {
                         setCheckImg(img);
                       }}
                     >
-                      查看大图
+                      {t('查看大图')}
                     </div>
                     <PicSlider
-                      back={img}
-                      forge={checkTaskImgArr.length ? checkTaskOriginImg : origin_img}
+                      back={checkTaskImgArr.length ? checkTaskOriginImg : origin_img}
+                      forge={img}
                       scale={img_wh}
                       win_scale={[win_scale[0] / 2, win_scale[1] / 2]}
                       imgLoad={() => {
@@ -356,25 +462,25 @@ const Done2 = () => {
         </div>
         <div className="right">
           <div className="top">
-            <div className="title">{`${task_desc?.classifyWord1 || '无'}${
-              task_desc?.classifyWord2 ? '-' : ''
-            }${task_desc?.classifyWord2 || ''}${task_desc?.classifyWord3 ? '-' : ''}${
-              task_desc?.classifyWord3 || ''
+            <div className="title">{`${t(task_desc?.classifyWord1) || t('无')}${
+              t(task_desc?.classifyWord2) ? '-' : ''
+            }${t(task_desc?.classifyWord2) || ''}${t(task_desc?.classifyWord3) ? '-' : ''}${
+              t(task_desc?.classifyWord3) || ''
             }`}</div>
             <div className="sub_title">
               <img src="/imgs/问号.svg" />
-              <span>{`与底图相似度：${task_desc?.cnStrength || '无'}`}</span>
+              <span>{`${t('与底图相似度：')}${task_desc?.cnStrength || t('无')}`}</span>
             </div>
             <div className="sub_title">
               <img src="/imgs/DTD3.0-智能问答_提示词编排.svg" />
-              <span>{`提示词：${task_desc?.text || '无'}`}</span>
+              <span>{`${t('提示词：')}${task_desc?.text || t('无')}`}</span>
             </div>
           </div>
           <Divider dashed style={{ margin: '20px 0', borderColor: 'rgba(255,255,255,0.2)' }} />
           <div className="bottom_header">
             <div className="sub_title">
               <img src="/imgs/油漆桶.svg" />
-              <span>渲染记录</span>
+              <span>{t('渲染记录')}</span>
             </div>
             <div
               className="seeMore"
@@ -382,7 +488,7 @@ const Done2 = () => {
                 window.open('/list?tab=4');
               }}
             >
-              查看更多
+              {t('查看更多')}
             </div>
           </div>
           <div className="scrollView">

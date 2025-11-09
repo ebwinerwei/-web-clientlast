@@ -9,13 +9,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  /* [MODIFICATION][SCSS:PicSliderDone] */
+  touch-action: none;     // 触摸/笔手势交由组件处理
+  user-select: none;      // 拖动时避免选中
+  cursor: ew-resize;      // 桌面端左右拖动光标
+  overflow: hidden;
+  -webkit-touch-callout: none; // iOS 禁止长按菜单
+  -webkit-user-select: none;   // iOS 禁止选中
+  /* 分层：让背景/前景在下，range 在中，hit 在上，把手最高 */
+  position: relative;
+
+  .img { z-index: 0; }
+  .slider2 { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
   .img {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 10px;
+    border-radius: 1px;
     background-repeat: no-repeat;
   }
   .background-img {
@@ -24,7 +36,7 @@
     width: 50%;
   }
 
-  .slider {
+  .slider2 {
     position: absolute;
     -webkit-appearance: none;
     appearance: none;
@@ -39,7 +51,6 @@
       -webkit-appearance: none;
       appearance: none;
       width: 6px;
-      height: 290px;
       background: white;
       cursor: pointer;
     }
@@ -52,6 +63,12 @@
   }
 
   .slider-button {
+    /* [MODIFICATION][SCSS:PicSliderDone] */
+    touch-action: none;
+    pointer-events: auto;
+    width: 30px;     // 提升触控命中（可按需微调）
+    height: 100%;
+
     $size: 30px;
     pointer-events: none;
     position: absolute;
@@ -79,4 +96,24 @@
       transform: rotate(135deg);
     }
   }
+}
+/* [MODIFICATION][PicSliderDone-D2] 捕捉层：覆盖图片区域，透明 */
+.psd-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;           // 高于图片和range，低于把手
+  background: transparent;
+  touch-action: none;   // 让我们接管
+  pointer-events: auto; // 确保能收到事件
+  cursor: ew-resize;       /* 光标只在命中层显示左右拖动 */
+}
+
+/* 把手层级最高，便于命中 */
+.slider-button {
+  z-index: 6;
+  touch-action: none;
+  pointer-events: auto;
+  width: 30px;
+  height: 100%;
+  cursor: ew-resize;
 }

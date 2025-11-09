@@ -1,7 +1,15 @@
+import React, { useEffect, useState, useRef } from 'react';
+import { useModel, history } from '@umijs/max';
 import Header from '@/components/Header';
 import style from './index.less';
 
 export default () => {
+  const { wxLoginVisible, setWxLoginVisible, setDoCloseWxLogin, getUserInfo } =
+    useModel('loginModel');
+  useEffect(() => {
+    setWxLoginVisible(false);
+  }, []);
+
   return (
     <>
       <Header />

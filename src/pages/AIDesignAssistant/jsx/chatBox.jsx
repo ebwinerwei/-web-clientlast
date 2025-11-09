@@ -5,10 +5,12 @@ import { useModel } from '@umijs/max';
 import COS from '@/components/Cos';
 import { useInterval, useDebounceFn } from 'ahooks';
 import { startTask, getTaskByTaskId } from '@/services/ant-design-pro/api';
+import { t } from '@/utils/lang';
 import { replaceAnswers } from './utils';
 
-const word =
-  '我正在使用一个AI图像生成工具。我想让你充当关键词生成器。我将在我想生成的主题之前添加"/"你会生成各种关键词。例如，如果我输入"/跑车图像"，你将生成关键词，如"Realistic true details photography of Sports car,laction shots, speed motion blur, racing tracks, urban environments, scenic roads, dramatic skies"。';
+const word = t(
+  '我正在使用一个AI图像生成工具。我想让你充当关键词生成器。我将在我想生成的主题之前添加"/"你会生成各种关键词。例如，如果我输入"/跑车图像"，你将生成关键词，如"Realistic true details photography of Sports car,laction shots, speed motion blur, racing tracks, urban environments, scenic roads, dramatic skies"。',
+);
 
 function ChatBox(props) {
   const { currentChat, onClick, refresh, setRefresh, currentHistory } = props;
@@ -53,7 +55,7 @@ function ChatBox(props) {
 
   const sendMessage = (question, index, img) => {
     if (thinking) {
-      return message.info('请稍后...');
+      return message.info(t('请稍后...'));
     }
     const q =
       currentChat.key == '7' && chatInfo.length === 0
@@ -78,11 +80,17 @@ function ChatBox(props) {
   };
 
   const runTask = async (question) => {
+    message.loading({
+      type: 'loading',
+      content: t('开始设置，请稍等...'),
+      duration: 0,
+    });
     const res = await startTask({
       text: question,
       classifyId1: 440,
-      classifyWord1: '文生图',
+      classifyWord1: t('文生图'),
     });
+    message.destroy();
     if (res.error.errorCode == 0 && res.data?.taskId != null) {
       get_gpt_tickets();
       set_task_id(res.data.taskId);
@@ -90,7 +98,7 @@ function ChatBox(props) {
     } else {
       if (res.error.errorCode == 1) {
         setShowRechargeModal(true);
-        message.error('次数不足，请充值');
+        message.error(t('次数不足，请充值'));
         setThinking(false);
         scrollToBottom();
         return;
@@ -98,7 +106,15 @@ function ChatBox(props) {
       if (res.data?.taskId == null) {
         setThinking(false);
         scrollToBottom();
-        message.error('任务发起失败，taskId为null');
+        if (res.error.errorMsg == '未登录') {
+          message.error(t('账号已在其他地方登录'));
+          const res = await logout();
+          setTimeout(() => {
+            window.location.reload();
+          }, 2000);
+        } else {
+          message.error(t('任务发起失败，taskId为null'));
+        }
       }
     }
   };
@@ -127,7 +143,7 @@ function ChatBox(props) {
       setShowRechargeModal(true);
       setThinking(false);
       scrollToBottom();
-      message.error('次数不足，请充值');
+      message.error(t('次数不足，请充值'));
     }
   }, interval);
 
@@ -160,7 +176,7 @@ function ChatBox(props) {
       setRefresh((refresh) => refresh + 1);
     } else if (res.error?.errorCode == 1) {
       setShowRechargeModal(true);
-      message.error('次数不足，请充值');
+      message.error(t('次数不足，请充值'));
     } else {
       message.error(res.error?.errorMsg);
     }
@@ -171,18 +187,24 @@ function ChatBox(props) {
   const customRequest = (option) => {
     const key = `${new Date().getTime()}_${option.file.size}_.${option.file.name.split('.').pop()}`;
     setUploading(true);
+    message.loading({
+      type: 'loading',
+      content: t('图片上传中...'),
+      duration: 0,
+    });
     COS.uploadFile(
       {
-        Bucket: 'evai-user-update-1313581156' /* 填入您自己的存储桶，必须字段 */,
-        Region: 'ap-nanjing' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
+        Bucket: 'blue-user-1304000175' /* 填入您自己的存储桶，必须字段 */,
+        Region: 'ap-tokyo' /* 存储桶所在地域，例如ap-beijing，必须字段 */,
         Key: key /* 存储在桶里的对象键（例如1.jpg，a/b/test.txt），必须字段 */,
         Body: option.file /* 必须，上传文件对象，可以是input[type="file"]标签选择本地文件后得到的file对象 */,
         // 支持自定义headers 非必须
       },
       (err, data) => {
+        message.destroy();
         setUploading(false);
         if (!data.Location) {
-          message.error('图片上传失败');
+          message.error(t('图片上传失败'));
           return;
         }
         setUploadImg('https://' + data.Location);
@@ -284,7 +306,7 @@ function ChatBox(props) {
                         }}
                       >
                         <img src="/imgs/ai_design_assistant/icon_cxsc.png" />
-                        重新生成
+                        {t('重新生成')}
                       </div>
                     )}
                   </div>
@@ -297,7 +319,7 @@ function ChatBox(props) {
       {['1'].includes(currentChat.key) && (
         <div className="ts_to_ds" onClick={onClick}>
           <img src="/imgs/ai_design_assistant/icon_tscds.png" />
-          <span>提示问大师</span>
+          <span>{t('提示问大师')}</span>
         </div>
       )}
       <div
@@ -339,7 +361,7 @@ function ChatBox(props) {
                     }}
                     loading={uploading}
                   >
-                    上传图片
+                    {t('上传图片')}
                   </Button>
                 </Upload>
               ) : null
@@ -350,14 +372,14 @@ function ChatBox(props) {
             }
             placeholder={
               [2, 3, 4, 5, 6].includes(Number(currentChat.key))
-                ? '请输入你的问题'
+                ? t('请输入你的问题')
                 : Number(currentChat.key) == 7
-                ? '请在你输入的名词前，加上/，例如/客厅，沙发，桌子'
+                ? t('请在你输入的名词前，加上/，例如/客厅，沙发，桌子')
                 : Number(currentChat.key) == 1
-                ? '请输入您需要的物件，以逗号隔开'
+                ? t('请输入您需要的物件，以逗号隔开')
                 : [11, 12].includes(Number(currentChat.key))
-                ? '上传图片后，可以询问关于该图片的任何问题'
-                : '请输入你的问题'
+                ? t('上传图片后，可以询问关于该图片的任何问题')
+                : t('请输入你的问题')
             }
           />
         </div>

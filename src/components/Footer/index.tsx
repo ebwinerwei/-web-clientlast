@@ -15,13 +15,13 @@ const Footer: React.FC = () => {
         padding: 24,
       }}
       className={styles.footer}
-      onClick={() => {
-        window.open('https://beian.miit.gov.cn/');
-      }}
+//      onClick={() => {
+//        window.open('https://blue-light.co.jp/');
+//      }}
     >
       <span
         style={{ cursor: 'pointer' }}
-      >{`©copyright 2024-${currentYear} 南京伊维尔科技有限公司版权所有 苏ICP备2024092536号-1`}</span>
+      >{`©Copyright ${currentYear} Blue light Co.,Ltd.`}</span>
     </div>
   );
 };

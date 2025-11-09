@@ -1,97 +1,98 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Modal, message } from 'antd';
+import { Modal, message, Radio, Input, Button } from 'antd';
 import dayjs from 'dayjs';
-import { useModel } from '@umijs/max';
-import { getQRCode, wechatCheakScan } from '@/services/ant-design-pro/api';
+import { useModel, history } from '@umijs/max';
+import { emailLogin, accountLogin, sendEmail } from '@/services/ant-design-pro/api';
 import styles from './index.less';
-
-let key = 0;
-const modalWidth = {
-  0: 700,
-  1: 365,
-};
-const modalClosable = {
-  0: false,
-  1: true,
-};
+import { t } from '@/utils/lang';
 export default (props: any) => {
-  const {
-    wxLoginType,
-    wxLoginVisible,
-    getUserInfo,
-    showLoginModal,
-    setWxLoginVisible,
-    setDoCloseWxLogin,
-  } = useModel('loginModel');
-  const [qrCodeData, setQrCodeData] = useState<{ key: string; url: string }>({
-    key: '',
-    url: '',
+  const { wxLoginVisible, setWxLoginVisible, setDoCloseWxLogin, getUserInfo } =
+    useModel('loginModel');
+  const [tabValue, setTabValue] = useState('email');
+  const [accountInfo, setAccountInfo] = useState({
+    email: '',
+    verifyCode: '',
+    channelNo: 'web',
+    accountNo: '',
+    password: '',
   });
-  const [showFreshMask, setShowFreshMask] = useState<boolean>(false);
-  const intervalRef = useRef<any>(null);
-  const timeoutRef = useRef<any>(null);
-
-  useEffect(() => {
-    if (!wxLoginVisible) {
-      setShowFreshMask(false);
-      clearInterval(intervalRef.current);
-      clearTimeout(timeoutRef.current);
-    } else if (wxLoginVisible) {
-      init();
-    }
-  }, [wxLoginVisible]);
-
-  const init = () => {
-    getQrCode();
-    intervalRef.current = setInterval(async () => {
-      if (key) {
-        const res = await wechatCheakScan({ sceneId: key });
-        if (res.error.errorCode == 0) {
-          message.success('登录成功');
-          getUserInfo();
-          setWxLoginVisible(false);
-          window.location.reload();
-        }
-      }
-    }, 2000);
-  };
-
-  const getQrCode = async () => {
-    const res = await getQRCode();
-    key = res.data.key;
-    setQrCodeData(res.data);
-    timeoutRef.current = setTimeout(() => {
-      wxLoginVisible ? setShowFreshMask(true) : null;
-    }, 65000);
-  };
-
-  const goAccountLogin = () => {
-    setWxLoginVisible(false);
-    showLoginModal();
-  };
-
-  const goAgreement = () => {
-    window.open('/agreement');
-  };
-
-  const freshQrcode = async () => {
-    await getQrCode();
-    setShowFreshMask(false);
-  };
+  const [emailInfo, setEmailInfo] = useState({
+    loading: false,
+    time: 0,
+  });
+  const timer = useRef({});
 
   const onClose = () => {
     setDoCloseWxLogin(true);
     setWxLoginVisible(false);
+    clearInterval(timer.current as number);
   };
+
+  const loginOpt = async () => {
+    const req = tabValue == 'email' ? emailLogin : accountLogin;
+    const res = await req(accountInfo);
+    if (res?.error?.errorCode == 0) {
+      message.success(t('登录成功'));
+      getUserInfo();
+      setWxLoginVisible(false);
+      window.location.reload();
+    } else {
+      message.error(res?.error?.errorMsg || t('登录失败'));
+    }
+  };
+
+  const sendEmailOpt = async () => {
+    setEmailInfo({
+      ...emailInfo,
+      loading: true,
+    });
+    const res = await sendEmail({ email: accountInfo.email });
+    if (res?.error?.errorCode == 0) {
+      message.success(t('发送成功'));
+      setEmailInfo({
+        ...emailInfo,
+        loading: false,
+        time: 60,
+      });
+    } else {
+      message.error(res?.error?.errorMsg || t('发送失败'));
+      setEmailInfo({
+        ...emailInfo,
+        loading: false,
+        time: 0,
+      });
+    }
+  };
+
+  useEffect(() => {
+    clearInterval(timer.current as number);
+    if (emailInfo.time <= 0) {
+      setEmailInfo({
+        ...emailInfo,
+        loading: false,
+        time: 0,
+      });
+    } else {
+      timer.current = setInterval(() => {
+        setEmailInfo((obj) => {
+          const newTime = obj.time - 1;
+          return {
+            ...obj,
+            time: newTime,
+          };
+        });
+      }, 1000);
+    }
+  }, [emailInfo.time]);
 
   return (
     <Modal
-      width={modalWidth[wxLoginType]}
-      footer={null}
+      width={520}
+      footer={true}
       visible={wxLoginVisible}
       maskClosable={false}
       centered={true}
-      closable={modalClosable[wxLoginType]}
+      closable={false}
       destroyOnClose={true}
       wrapClassName={styles.loginModal}
       onCancel={onClose}
@@ -100,39 +101,101 @@ export default (props: any) => {
         <div className={styles.cancelIcon} onClick={onClose}>
           <i className="iconfont icon-close" />
         </div>
-        <div className={styles.leftContainer}>
-          <img src={'/imgs/image_logo1.png'} className={styles.logo} />
-          <div className={styles.title}>
-            <div className={styles.text1}>专业AI建筑渲染工具</div>
-            <div>为您创造AI智能渲染技术</div>
-          </div>
+        <div className={styles.loginMethods}>
+          <Radio.Group
+            onChange={(e) => {
+              setAccountInfo({
+                email: '',
+                verifyCode: '',
+                channelNo: 'web',
+                accountNo: '',
+                password: '',
+              });
+              setTabValue(e.target.value);
+            }}
+            value={tabValue}
+          >
+            <Radio.Button value="email">{t('邮箱登录')}</Radio.Button>
+            <Radio.Button value="account">{t('企业账号登录')}</Radio.Button>
+          </Radio.Group>
         </div>
-        <div className={styles.rightContainer}>
-          <div className={styles.rightTitle}>
-            <img src="/imgs/header-icon.png" />
-          </div>
-          <span className={styles.rightSubTitleText}>优秀的设计师都在用</span>
-          <div className={styles.rightQrCode}>
-            {showFreshMask ? (
-              <div className={styles.qrCodeMask} onClick={freshQrcode}>
-                <i className="iconfont icon-refresh" />
-                <span>刷新</span>
+        <div className={styles.loginArea}>
+          {tabValue == 'email' ? (
+            <>
+              <div className={styles.line}>
+                <div className={styles.inputArea}>
+                  <div className={styles.label}>{t('邮箱')}</div>
+                  <Input
+                    value={accountInfo.email}
+                    onChange={(e) => setAccountInfo({ ...accountInfo, email: e.target.value })}
+                    placeholder={t('请输入邮箱')}
+                    style={{ flex: 1 }}
+                  />
+                </div>
+                <Button
+                  type="primary"
+                  loading={emailInfo.loading}
+                  onClick={sendEmailOpt}
+                  disabled={emailInfo.time > 0}
+                >
+                  {t('发送验证码')}
+                  {emailInfo.time ? <span>{emailInfo.time}</span> : null}
+                </Button>
               </div>
-            ) : null}
-            <img className="noNeedToHandleLoadedError" src={qrCodeData?.url} />
+              <div className={styles.line}>
+                <div className={styles.label}>{t('验证码')}</div>
+                <Input
+                  value={accountInfo.verifyCode}
+                  onChange={(e) => setAccountInfo({ ...accountInfo, verifyCode: e.target.value })}
+                  placeholder={t('请输入验证码')}
+                  style={{ flex: 1 }}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={styles.line}>
+                <div className={styles.label}>{t('企业账号')}</div>
+                <Input
+                  value={accountInfo.accountNo}
+                  onChange={(e) => setAccountInfo({ ...accountInfo, accountNo: e.target.value })}
+                  placeholder={t('请输入企业账号')}
+                  style={{ flex: 1 }}
+                />
+              </div>
+              <div className={styles.line}>
+                <div className={styles.label}>{t('企业密码')}</div>
+                <Input.Password
+                  value={accountInfo.password}
+                  onChange={(e) => setAccountInfo({ ...accountInfo, password: e.target.value })}
+                  placeholder={t('请输入企业密码')}
+                  style={{ flex: 1 }}
+                />
+              </div>
+            </>
+          )}
+          <div>
+            <Button type="primary" onClick={() => loginOpt()}>
+              {t('登录')}
+            </Button>
           </div>
-          <div className={styles.qrCodeSubTitle}>
-            <i className="iconfont icon-weixin" />
-            <span>
-              微信扫码，<span style={{ color: '#29AD0B' }}>关注</span>
-              公众号即登录
+          <div style={{ fontSize: 12, marginTop: 20 }}>
+            ログインすることで、
+            <span
+              style={{
+                fontSize: 12,
+                marginTop: 10,
+                textDecoration: 'underline',
+                cursor: 'pointer',
+                marginRight: 4,
+              }}
+              onClick={() => {
+                window.open('/AI Designs terms of service.html');
+              }}
+            >
+              利用規約
             </span>
-          </div>
-          <div className={styles.bottomLine}>
-            若继续，则表示您同意
-            <span onClick={goAgreement} style={{ cursor: 'pointer' }}>
-              《Evai用户协议》
-            </span>
+            に同意したことになります。
           </div>
         </div>
       </div>

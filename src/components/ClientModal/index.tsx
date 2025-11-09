@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Modal, message } from 'antd';
 import { useModel } from '@umijs/max';
+import { t } from '@/utils/lang'
 import './index.scss';
 const Index: React.FC = (props: any) => {
   const { showClientDownloadModal, setShowClientDownloadModal } = useModel('loginModel');
@@ -8,7 +9,7 @@ const Index: React.FC = (props: any) => {
   return (
     <Modal
       width={850}
-      footer={null}
+      footer={true}
       visible={showClientDownloadModal}
       maskClosable={false}
       centered={true}
@@ -23,26 +24,26 @@ const Index: React.FC = (props: any) => {
             <i className="iconfont icon-close" style={{ color: '#fff', fontSize: 24 }} />
           </div>
           <div className="modal-left">
-            <div className="title1">客户端所有功能</div>
-            <div className="title2">永久免费！</div>
+            <div className="title1">{t('客户端所有功能')}</div>
+            <div className="title2">{t('永久免费')}！</div>
             <div className="info">
-              电脑最低配置要求
-              <div className="info1">显卡类型： N卡</div>
-              <div className="info1">显卡型号： 1660及以上 </div>
-              <div className="info1">显卡内存： 6G以上</div>
-              <div className="info1">内存大小： 16G及以上</div>
-              <div className="info1">硬盘剩余容量：50G以上</div>
+              {t('电脑最低配置要求')}
+              <div className="info1">{t('显卡类型： N卡')}</div>
+              <div className="info1">{t('显卡型号： 1660及以上')}</div>
+              <div className="info1">{t('显卡内存： 6G以上')}</div>
+              <div className="info1">{t('内存大小： 16G及以上')}</div>
+              <div className="info1">{t('硬盘剩余容量：50G以上')}</div>
             </div>
           </div>
           <div className="modal-right">
             <div className="title">
               <img src={'/imgs/logo.png'} alt="" className="logo" />
-              <div className="label">客户端下载地址</div>
+              <div className="label">{t('客户端下载地址')}</div>
             </div>
             <div className="baidu">
               <img src={'/imgs/icon_bdwp.png'} alt="" className="icon" />
               <div className="label">
-                百度网盘：https://pan.baidu.com/s/1V1p6i-oYvM3X7cMPhOaWxQ?pwd=93xk{' '}
+                {t('百度网盘')}：https://pan.baidu.com/s/1V1p6i-oYvM3X7cMPhOaWxQ?pwd=93xk{' '}
               </div>
               <div
                 className="copy"
@@ -50,17 +51,17 @@ const Index: React.FC = (props: any) => {
                   window.open('https://pan.baidu.com/s/1V1p6i-oYvM3X7cMPhOaWxQ?pwd=93xk ')
                 }
               >
-                打开链接
+                {t('打开链接')}
               </div>
             </div>
             <div className="kuake">
               <img src={'/imgs/icon_kkwp.png'} alt="" className="icon" />
-              <div className="label">夸克网盘：https://pan.quark.cn/s/c911e97c5960</div>
+              <div className="label">{t('夸克网盘')}：https://pan.quark.cn/s/c911e97c5960</div>
               <div
                 className="copy"
                 onClick={() => window.open('https://pan.quark.cn/s/c911e97c5960')}
               >
-                打开链接
+                {t('打开链接')}
               </div>
             </div>
             {/* <div className="ali">
@@ -74,7 +75,7 @@ const Index: React.FC = (props: any) => {
               </div>
             </div> */}
             <div className="sure" onClick={() => setShowClientDownloadModal(false)}>
-              确定
+              {t('确定')}
             </div>
           </div>
         </div>

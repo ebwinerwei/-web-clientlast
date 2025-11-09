@@ -12,7 +12,7 @@ const Settings: LayoutSettings & {
   fixedHeader: true,
   fixSiderbar: true,
   colorWeak: false,
-  title: 'EVAI—室内建筑设计专用的的AI渲染平台',
+  title: '',
   pwa: false,
   iconfontUrl: '',
   headerRender: undefined,

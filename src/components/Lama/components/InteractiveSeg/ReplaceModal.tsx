@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { t } from '@/utils/lang'
 import Button from '../shared/Button';
 import Modal from '../shared/Modal';
 
@@ -15,12 +16,12 @@ const InteractiveSegReplaceModal = (props: Props) => {
   return (
     <Modal
       onClose={onClose}
-      title="蒙版已经存在"
+      title={t("蒙版已经存在")}
       className="modal-setting"
       show={show}
       showCloseIcon
     >
-      <h4 style={{ lineHeight: '24px' }}>移除当前蒙版或者创建一个新的蒙版？</h4>
+      <h4 style={{ lineHeight: '24px' }}>{t('移除当前蒙版或者创建一个新的蒙版？')}</h4>
       <div
         style={{
           display: 'flex',
@@ -36,10 +37,10 @@ const InteractiveSegReplaceModal = (props: Props) => {
             onCleanClick();
           }}
         >
-          移除
+          {t('移除')}
         </Button>
         <Button onClick={onReplaceClick} border>
-          创建新模板
+          {t('创建新模板')}
         </Button>
       </div>
     </Modal>

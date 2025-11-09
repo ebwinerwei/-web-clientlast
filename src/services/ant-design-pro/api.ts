@@ -1,14 +1,22 @@
 // @ts-ignore
 /* eslint-disable */
 import { request } from '@umijs/max';
-// const suffix = '/api';
-const suffix = '/api/api';
+const suffix = '/api';
+// const suffix = '/api/api';
 // const suffix = 'http://127.0.0.1:8188';
 // const suffix = 'http://43.143.32.187:1234';
 
 /** 登录测试 */
 export async function test_login(body: any, options?: { [key: string]: any }) {
   return request<Record<string, any>>(suffix + '/test/testlogin', {
+    method: 'GET',
+    params: body,
+    ...(options || {}),
+  });
+}
+/** 根据id删除历史记录 */
+export async function delTaskByTaskId(body?: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + '/ai/delTaskByTaskId', {
     method: 'GET',
     params: body,
     ...(options || {}),
@@ -166,5 +174,108 @@ export async function gptTalkHistoryDetail(body: any, options?: { [key: string]:
     method: 'GET',
     params: body,
     ...(options || {}),
+  });
+}
+/** 管理后台 */
+export async function manageLogin(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + '/user/manage/login', {
+    method: 'POST',
+    data: body,
+    ...(options || {}),
+  });
+}
+export async function getAccountList(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + '/user/manage/page/account', {
+    method: 'GET',
+    params: body,
+    ...(options || {}),
+  });
+}
+export async function deleteAccountList(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + `/user/manage/account/${body.accountId}`, {
+    method: 'DELETE',
+    params: body,
+    ...(options || {}),
+  });
+}
+export async function createAccount(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + '/user/manage/account', {
+    method: 'POST',
+    data: body,
+    ...(options || {}),
+  });
+}
+export async function updateAccount(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + `/user/manage/account/${body.accountId}`, {
+    method: 'POST',
+    data: body,
+    ...(options || {}),
+  });
+}
+export async function getAccountDetail(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + `/user/manage/account/${body.accountId}`, {
+    method: 'GET',
+    params: body,
+    ...(options || {}),
+  });
+}
+export async function emailLogin(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + `/login/email`, {
+    method: 'POST',
+    data: body,
+    ...(options || {}),
+  });
+}
+export async function accountLogin(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + `/login/account`, {
+    method: 'POST',
+    data: body,
+    ...(options || {}),
+  });
+}
+export async function sendEmail(body: any, options?: { [key: string]: any }) {
+  return request<Record<string, any>>(suffix + `/login/email/send`, {
+    method: 'POST',
+    data: body,
+    ...(options || {}),
+  });
+}
+// 新增
+// ====== 计次管理相关 API（按用户×功能）======
+
+// 统一返回结构（可与现有保持一致；如果你已有 CommonResponse 类型，这段可以删）
+export type CommonResponse<T> = {
+  error?: { errorCode: number; errorMsg?: string };
+  data: T;
+};
+
+// 1) 功能下拉（type=1）
+export async function getFeatureOptions() {
+  return request<CommonResponse<Array<{ id: number; name: string }>>>(suffix + '/user/manage/classify/options', {
+    method: 'GET',
+  });
+}
+
+// 2) 查询指定功能剩余次数；未配置返回 null（前端可把 null 当“未设置/不限”）
+export async function getFeatureRemain(params: { userId: string; classifyId: number }) {
+  return request<CommonResponse<number | null>>(suffix + '/user/manage/featureQuota/remain', {
+    method: 'GET',
+    params,
+  });
+}
+
+// 3) 充值：给 userId 的某功能增加 addCount 次（累计）
+export async function grantFeatureQuota(data: { userId: string; classifyId: number; addCount: number }) {
+  return request<CommonResponse<void>>(suffix + '/user/manage/featureQuota/grant', {
+    method: 'POST',
+    params: data,
+  });
+}
+
+// 4) 设值：把剩余次数直接设为 toCount（覆盖，可用于清零/修正）
+export async function setFeatureQuota(data: { userId: string; classifyId: number; toCount: number }) {
+  return request<CommonResponse<void>>(suffix + '/manage/featureQuota/set', {
+    method: 'POST',
+    params: data,
   });
 }

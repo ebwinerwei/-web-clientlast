@@ -5,40 +5,41 @@ import RechargeModal from '../RechargeModal';
 import WXLoginComponent from '../WXLoginComponent';
 import { logout } from '@/services/ant-design-pro/api';
 import { useModel, history } from '@umijs/max';
+import { t } from '@/utils/lang';
 import './index.scss';
 
 const tabsArr = [
   {
-    name: '首页',
+    name: t('首页'),
     id: 1,
     class: 'dash',
     path: '/home',
   },
   {
-    name: 'AI渲染',
+    name: t('AI渲染'),
     id: 2,
     class: 'ai',
     path: '/list',
   },
   {
-    name: '客户端',
+    name: t('客户端'),
     id: 3,
     class: 'client',
     path: '/client',
   },
   {
-    name: '实时渲染',
+    name: t('实时渲染'),
     id: 4,
     class: 'live',
     path: '/ailive',
   },
   {
-    name: '会员',
+    name: t('会员'),
     id: 5,
     class: 'vip',
   },
   {
-    name: '联系我们',
+    name: t('联系我们'),
     id: 6,
     class: 'contact',
   },
@@ -62,7 +63,7 @@ const Header = (props) => {
       setTab(data);
     }
     if (data === 4) {
-      if (!userInfo.userId) {
+      if (!userInfo?.userId) {
         setShowRechargeModal(false);
         setWxLoginVisible(true);
       } else {
@@ -71,12 +72,13 @@ const Header = (props) => {
     }
     if (data === 5) {
       Modal.success({
-        title: <div style={{ fontWeight: 'bold' }}>联系我们</div>,
+        title: <div style={{ fontWeight: 'bold' }}>{t('联系我们')}</div>,
+        okText: t('知道了'),
         content: (
           <div>
-            <div>微信：estink01/yyhyyh159</div>
+            {/* <div>微信：estink01/yyhyyh159</div>
             <div>邮箱：547951566@qq.com</div>
-            <div>b站：AI话事人浩哥</div>
+            <div>b站：AI话事人浩哥</div> */}
           </div>
         ),
       });
@@ -96,7 +98,7 @@ const Header = (props) => {
   const do_logout = async () => {
     const res = await logout();
     if (res.error.errorCode == 0) {
-      message.success('已退出登录');
+      message.success(t('已退出登录'));
       window.location.reload();
     } else {
       message.error(res.error.errorMsg);
@@ -107,6 +109,7 @@ const Header = (props) => {
     set_list_tab(4);
     history.push('/list');
   };
+
   return (
     <div className="live-header-wrapper">
       <div className="header-right">
@@ -117,23 +120,23 @@ const Header = (props) => {
               {userInfo?.type == 1 || userInfo?.type == 2 ? (
                 <img src={'/imgs/iconvip.png'} className="vip-icon" />
               ) : null}
-              <div className="name">{`${userInfo?.nickname}，欢迎您`}</div>
+              <div className="name">{`${userInfo?.nickname}`}</div>
             </div>
             <div className="continue_down">
               <div className="mine-result" onClick={go_mine}>
                 <img src={'/imgs/result.png'} className="log-out-icon" />
-                <span className="log-out-label">我的制作</span>
+                <span className="log-out-label">{t('我的制作')}</span>
               </div>
               <div className="log-out" onClick={do_logout}>
                 <img src={'/imgs/log-out.png'} className="log-out-icon" />
-                <span className="log-out-label">退出登陆</span>
+                <span className="log-out-label">{t('退出登陆')}</span>
               </div>
             </div>
           </div>
         ) : (
           <div className="login" onClick={() => setWxLoginVisible(true)}>
             <img src={'/imgs/icon_dl@2x.png'} className="icon" />
-            登陆/注册
+            {t('登陆/注册')}
           </div>
         )}
       </div>

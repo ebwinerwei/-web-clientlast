@@ -3,13 +3,14 @@ import { message } from 'antd';
 import { encode } from 'js-base64';
 import http from '@/utils/http';
 import { userInfo as get_userInfo, getVipInfo } from '@/services/ant-design-pro/api';
+import { t } from '@/utils/lang'
 import { generateUUID, cookieStorage } from '../utils';
 
 export default function loginModel() {
   const [userInfo, setUser] = useState<any>(null);
   const [userType, setUserType] = useState<any>(null);
   const [loginVisible, setLoginVisible] = useState<boolean>(false);
-  const [phoneTxt, setPhoneTxt] = useState<string>('获取验证码');
+  const [phoneTxt, setPhoneTxt] = useState<string>(t('获取验证码'));
   const [agreement, setAgreement] = useState<boolean>(true);
   const [codeDisabled, setCodeDisabled] = useState<boolean>(true);
   const [isvalidModal, updateIsvalidModal] = useState<boolean>(false);
@@ -92,7 +93,7 @@ export default function loginModel() {
   const sendMessage = useCallback(async (phoneNo) => {
     const res = await getSmsCode({ phoneNo });
     if (res?.error?.errorCode == 0) {
-      message.success('发送成功');
+      message.success(t('发送成功'));
       startCount();
     } else {
       message.error(`${res?.error?.errorMsg}`);
@@ -110,7 +111,7 @@ export default function loginModel() {
         phoneTxt = `${time}(s)`;
         time--;
       } else {
-        phoneTxt = `获取验证码`;
+        phoneTxt = t(`获取验证码`);
         codeDisabled = false;
         clearInterval(timer);
       }

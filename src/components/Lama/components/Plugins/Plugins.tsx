@@ -12,6 +12,7 @@ import {
 import { useToggle } from 'react-use';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Dropdown, Menu } from 'antd';
+import { t } from '@/utils/lang'
 import {
   fileState,
   isInpaintingState,
@@ -122,12 +123,12 @@ const Plugins = () => {
     <Menu>
       <Menu.Item>
         <div className="DropdownMenuItem" onClick={() => onRealESRGANClick(2)}>
-          2倍放大
+          {t('2倍放大')}
         </div>
       </Menu.Item>
       <Menu.Item>
         <div className="DropdownMenuItem" onClick={() => onRealESRGANClick(4)}>
-          4倍放大
+          {t('4倍放大')}
         </div>
       </Menu.Item>
     </Menu>
@@ -144,7 +145,7 @@ const Plugins = () => {
           disabled={disabled}
         >
           <IconClass style={{ width: 15 }} />
-          {plugin == 'InteractiveSeg' ? '语义区域选择' : plugin}
+          {plugin == 'InteractiveSeg' ? t('语义区域选择') : plugin}
         </Button>
       );
     });
@@ -177,7 +178,7 @@ const Plugins = () => {
             fill="currentColor"
           />
         </svg>
-        物体移除
+        {t('物体移除')}
       </Button>
       <Button
         key={'Material'}
@@ -190,12 +191,12 @@ const Plugins = () => {
         disabled={disabled}
       >
         <HobbyKnifeIcon style={{ width: 15 }} />
-        材质替换
+        {t('材质替换')}
       </Button>
       <Dropdown overlay={RealESRGANPItems} placement="bottomLeft" disabled={disabled}>
         <Button className="plugins_button" disabled={disabled}>
           <PersonIcon />
-          高清放大
+          {t('高清放大')}
           <div className="RightSlot">
             <ChevronRightIcon />
           </div>
@@ -227,7 +228,7 @@ const Plugins = () => {
         disabled={disabled}
       >
         <GifIcon style={{ width: 15 }} />
-        背景移除
+        {t('背景移除')}
       </Button>
     </div>
   );

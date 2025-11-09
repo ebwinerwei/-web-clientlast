@@ -1,6 +1,6 @@
 export const img_webp = '?imageMogr2/format/webp/interlace/1';
-export const no_img = `https://eva-1313581156.cos.ap-nanjing.myqcloud.com/img/eva_logo.png${img_webp}`;
-export const welcome_img = `https://eva-1313581156.cos.ap-nanjing.myqcloud.com/img/welcome.jpg${img_webp}`;
+export const no_img = `https://blue-1304000175.cos.ap-tokyo.myqcloud.com/img/eva_logo.png${img_webp}`;
+export const welcome_img = `https://blue-1304000175.cos.ap-tokyo.myqcloud.com/img/welcome.jpg${img_webp}`;
 
 // comfyui
 export const comfyui_ip = '';

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { totalTicket, getAllClassify } from '@/services/ant-design-pro/api';
 import { useModel } from '@umijs/max';
+import { useSize } from 'ahooks';
+import { t } from '@/utils/lang';
 
 export default () => {
   const { initialState } = useModel('@@initialState');
@@ -14,7 +16,7 @@ export default () => {
   const [result_single_img, set_result_single_img] = useState('');
   const [start_img, set_start_img] = useState('');
   const [allClassify, set_allClassify] = useState([]);
-  const [active_mine_key, set_active_mine_key] = useState('请选择分类');
+  const [active_mine_key, set_active_mine_key] = useState(t('请选择分类'));
   // 使用的功能
   // 0：建筑渲染
   // 1：景观渲染
@@ -28,9 +30,10 @@ export default () => {
   // 9：清晰度提升
   // 10：物体移除
   // 11：AI 扩图
-  // 12：一键抠图
+  // 15：一键抠图
   const [function_page, set_function_page] = useState(0);
   const [check_history_data, set_check_history_data] = useState<any>({});
+  const window_size = useSize(document.querySelector('body'));
 
   useEffect(() => {
     setUserInfo(initialState?.currentUser ?? null);
@@ -93,5 +96,6 @@ export default () => {
     set_function_page,
     check_history_data,
     set_check_history_data,
+    window_size,
   };
 };

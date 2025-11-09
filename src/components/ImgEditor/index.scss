@@ -13,8 +13,9 @@
   height: 100%;
   width: 100%;
   .react-transform-wrapper {
-    height: 100%;
-    width: 100%;
+    height:100%;
+    width:fit-content;
+    align-content:center;
   }
 }
 
@@ -67,6 +68,9 @@
               border-radius: 5px;
               transition: all 0.3s ease-in-out;
               cursor: pointer;
+              white-space: nowrap; /* 确保文本在一行内显示 */
+              overflow: hidden; /* 隐藏超出容器的内容 */
+              text-overflow: ellipsis; /* 使用省略号表示被截断的文本 */
               &:hover {
                 background: linear-gradient(90deg, #00a8ff, #005aff);
               }
@@ -201,7 +205,7 @@
   flex-direction: column;
   position: absolute;
   gap: 12px;
-  top: 140px;
+  top: 14px;
   right: 20px;
   padding: 6px;
   border-radius: 4px;
@@ -267,4 +271,23 @@
   background-color: #0062ffbb;
   pointer-events: none;
   z-index: 999;
+}
+
+/* [MODIFICATION] 触摸/笔兼容：阻止浏览器手势/回弹滚动 */
+#polygon,
+.canvas-container canvas,
+.fabric-canvas,
+.fabric-container canvas,
+img-editor-canvas,
+.img-editor-canvas {
+  touch-action: none;
+  -ms-touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: contain;
+}
+
+/* 句柄拖动时的更明显鼠标样式（触摸下无影响） */
+.fabric-canvas .poly-handle {
+  cursor: move;
 }

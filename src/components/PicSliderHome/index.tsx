@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './index.scss';
 const Index: React.FC = (props: any) => {
-  const { back, forge, width, height, tipsColor } = props;
+  const { back, forge, width, height } = props;
   const [sliderValue, setSliderValue] = useState(5000); // 初始值为50，范围0-100
 
   function handleSliderChange(event) {
@@ -13,8 +13,7 @@ const Index: React.FC = (props: any) => {
       <div
         className="img background-img"
         style={{ backgroundImage: `url('${back}')`, backgroundSize: `${width}px 100%` }}
-      >
-      </div>
+      ></div>
       <div
         className="img foreground-img"
         style={{
@@ -22,8 +21,7 @@ const Index: React.FC = (props: any) => {
           backgroundImage: `url('${forge}')`,
           backgroundSize: `${width}px 100%`,
         }}
-      >
-      </div>
+      ></div>
       <input
         type="range"
         min="1"
@@ -34,8 +32,6 @@ const Index: React.FC = (props: any) => {
         onChange={handleSliderChange}
       />
       <div className="slider-button" style={{ left: `calc(${sliderValue / 100}% - 10px)` }}></div>
-      <div className='tips' style={{ left: `calc(${sliderValue / 100}% - 55px)` }}>BEFORE</div>
-      <div className='tips-r' style={{ left: `calc(${sliderValue / 100}% + 10px)`, ...tipsColor }}>AFTER</div>
     </div>
   );
 };

@@ -5,9 +5,7 @@
   font-family: 'youhei';
   src: url('/优设标题黑.ttf');
 }
-.ant-pro-layout-content {
-  padding: 0 !important;
-}
+
 .icon {
   width: 1em;
   height: 1em;
@@ -34,6 +32,18 @@ body,
 .ant-layout {
   min-height: 100vh;
 }
+
+.ant-layout-content {
+  padding: 0px !important;
+  background: #171717 !important;
+}
+
+//.ant-layout {
+//  width:max-content !important;
+//}
+//.ant-pro-layout-container {
+//  width:max-content !important;
+//}
 
 .ant-pro-sider.ant-layout-sider.ant-pro-sider-fixed {
   left: unset;
@@ -146,3 +156,31 @@ ol {
     font-weight: bold;
   }
 }
+
+@media screen and (max-width: 1550px) and (min-width: 1450px) {
+  .draw-right {
+    transform-origin: top left; /* 设置缩放的基点 */
+    transform: scaleX(0.9); /* 缩放比例为80% */
+  }
+}
+
+@media screen and (max-width: 1450px) and (min-width: 1390px) {
+  .draw-right {
+    transform-origin: top left; /* 设置缩放的基点 */
+    transform: scaleX(0.85); /* 缩放比例为80% */
+  }
+}
+
+@media screen and (max-width: 1390px) and (min-width: 1330px) {
+  .draw-right {
+    transform-origin: top left; /* 设置缩放的基点 */
+    transform: scaleX(0.8); /* 缩放比例为80% */
+  }
+}
+
+// @media screen and (max-width: 1330px) {
+//   body {
+//     transform-origin: top left; /* 设置缩放的基点 */
+//     transform: scale(0.85); /* 缩放比例为80% */
+//   }
+// }

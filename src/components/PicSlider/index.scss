@@ -7,6 +7,18 @@
 .container {
   position: relative;
   border: 2px solid white;
+  /* [MODIFICATION][SCSS:PicSlider] */
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+  overflow: hidden;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  position: relative;
+
+  .img { z-index: 0; }
+  .slider2 { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+
   .img {
     position: absolute;
     top: 0;
@@ -20,7 +32,7 @@
     width: 50%;
   }
 
-  .slider {
+  .slider2 {
     position: absolute;
     -webkit-appearance: none;
     appearance: none;
@@ -32,22 +44,22 @@
     transition: all 0.2s;
     @include center;
     &::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 6px;
-      height: 290px;
       background: white;
       cursor: pointer;
     }
     &::-moz-range-thumb {
-      width: 6px;
-      height: 290px;
       background: white;
       cursor: pointer;
     }
   }
 
   .slider-button {
+    /* [MODIFICATION][SCSS:PicSlider] */
+    touch-action: none;
+    pointer-events: auto;
+    width: 30px;
+    height: 100%;
+
     $size: 30px;
     pointer-events: none;
     position: absolute;
@@ -75,4 +87,25 @@
       transform: rotate(135deg);
     }
   }
+}
+
+/* 命中层：只覆盖图片区域 */
+.psd-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;              /* 低于把手，高于图片 */
+  background: transparent;
+  touch-action: none;      /* 手势接管只在图片区域 */
+  pointer-events: auto;
+  cursor: ew-resize;       /* 光标只在命中层显示左右拖动 */
+}
+
+/* 把手始终最高，且可拖动 */
+.slider-button {
+  z-index: 6;
+  touch-action: none;
+  pointer-events: auto;
+  width: 30px;
+  height: 100%;
+  cursor: ew-resize;
 }

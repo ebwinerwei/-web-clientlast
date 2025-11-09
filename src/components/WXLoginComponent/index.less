@@ -2,7 +2,6 @@
   z-index: 1010;
   :global {
     .ant-modal-content {
-      background-color: transparent;
       border-radius: 8px;
     }
     .ant-modal-body {
@@ -13,8 +12,35 @@
 
 .loginContainer {
   position: relative;
-  display: flex;
-  height: 615px;
+  // height: 615px;
+  .loginMethods {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+  }
+  .loginArea {
+    width: 100%;
+    text-align: center;
+    padding: 40px 0;
+    padding-bottom: 20px;
+    .line {
+      width: 75%;
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 20px;
+      .inputArea {
+        flex: 1;
+        display: flex;
+        align-items: center;
+      }
+      .label {
+        width: 110px;
+        margin-right: 10px;
+        text-align: right;
+      }
+    }
+  }
 }
 
 .cancelIcon {
